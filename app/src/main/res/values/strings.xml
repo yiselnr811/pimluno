@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PIMLUNO</string>
+    <string name="tagline">Play. Discover. Grow.</string>
+    <string name="no_mistakes">Mistakes are just discoveries. Try as many times as you like!</string>
+    <string name="play">Play</string>
+    <string name="activities_title">What shall we play?</string>
+    <string name="back">Back</string>
+    <string name="act_colors">Colors</string>
+    <string name="act_numbers">Numbers</string>
+    <string name="act_letters">Letters</string>
+    <string name="act_shapes">Shapes</string>
+    <string name="coming_soon_title">Coming soon!</string>
+    <string name="coming_soon_body">This activity is being prepared with care.</string>
+</resources>
