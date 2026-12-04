@@ -128,9 +128,7 @@ private fun ExerciseCard(exercise: StrokeExercise, progress: ExerciseProgress?, 
         ) {
             Canvas(Modifier.size(64.dp)) {
                 exercise.strokes.forEach { g ->
-                    com.pimluno.app.feature.strokes.run {
-                        drawPolyline(g.points, size.width, Color.White, 6.dp.toPx())
-                    }
+                    drawPolyline(g.points, size.width, Color.White, 6.dp.toPx())
                 }
             }
             Text(

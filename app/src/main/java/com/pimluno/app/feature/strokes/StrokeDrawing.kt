@@ -3,6 +3,7 @@ package com.pimluno.app.feature.strokes
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -22,6 +23,7 @@ class InkStroke(val color: Color) {
  * Captura un gesto tactil completo (con muestras historicas para no perder detalle)
  * y lo entrega en coordenadas normalizadas. El lienzo debe ser cuadrado.
  */
+@OptIn(ExperimentalComposeUiApi::class)
 fun Modifier.touchStrokes(
     key: Any?,
     onDown: (Pt) -> Unit,
