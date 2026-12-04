@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "pack": "letters_vowels",
+  "kind": "letter",
+  "items": [
+    {
+      "id": "a",
+      "speech": {"es":"a","en":"ay"},
+      "words": {
+        "es": {"emoji":"✈️","word":"avión","speech":"avión"},
+        "en": {"emoji":"🍎","word":"apple","speech":"apple"}
+      },
+      "forms": {
+      "upper": {"glyph":"A","strokes":[
+          {"direction":"down_left","segments":[{"type":"line","points":[[0.5,0.15],[0.25,0.85]]}]},
+          {"direction":"down_right","segments":[{"type":"line","points":[[0.5,0.15],[0.75,0.85]]}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.35,0.6],[0.65,0.6]]}]}
+      ]},
+      "lower": {"glyph":"a","strokes":[
+          {"direction":"ccw","segments":[{"type":"arc","cx":0.45,"cy":0.62,"rx":0.2,"ry":0.21,"from":0,"to":-360}]},
+          {"direction":"down","segments":[{"type":"line","points":[[0.65,0.4],[0.65,0.85]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "e",
+      "speech": {"es":"e","en":"ee"},
+      "words": {
+        "es": {"emoji":"⭐","word":"estrella","speech":"estrella"},
+        "en": {"emoji":"🐘","word":"elephant","speech":"elephant"}
+      },
+      "forms": {
+      "upper": {"glyph":"E","strokes":[
+          {"direction":"down","segments":[{"type":"line","points":[[0.3,0.15],[0.3,0.85]]}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.3,0.15],[0.72,0.15]]}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.3,0.5],[0.65,0.5]]}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.3,0.85],[0.72,0.85]]}]}
+      ]},
+      "lower": {"glyph":"e","strokes":[
+          {"direction":"right","segments":[{"type":"line","points":[[0.28,0.62],[0.72,0.62]]},{"type":"arc","cx":0.5,"cy":0.62,"rx":0.22,"ry":0.22,"from":0,"to":-320}]}
+      ]}
+      }
+    },
+    {
+      "id": "i",
+      "speech": {"es":"i","en":"eye"},
+      "words": {
+        "es": {"emoji":"🦎","word":"iguana","speech":"iguana"},
+        "en": {"emoji":"🍦","word":"ice cream","speech":"ice cream"}
+      },
+      "forms": {
+      "upper": {"glyph":"I","strokes":[
+          {"direction":"down","segments":[{"type":"line","points":[[0.5,0.15],[0.5,0.85]]}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.35,0.15],[0.65,0.15]]}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.35,0.85],[0.65,0.85]]}]}
+      ]},
+      "lower": {"glyph":"i","strokes":[
+          {"direction":"down","segments":[{"type":"line","points":[[0.5,0.42],[0.5,0.85]]}]},
+          {"direction":"down","segments":[{"type":"line","points":[[0.5,0.13],[0.5,0.33]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "o",
+      "speech": {"es":"o","en":"oh"},
+      "words": {
+        "es": {"emoji":"🐻","word":"oso","speech":"oso"},
+        "en": {"emoji":"🍊","word":"orange","speech":"orange"}
+      },
+      "forms": {
+      "upper": {"glyph":"O","strokes":[
+          {"direction":"ccw","segments":[{"type":"arc","cx":0.5,"cy":0.5,"rx":0.27,"ry":0.35,"from":-90,"to":-450}]}
+      ]},
+      "lower": {"glyph":"o","strokes":[
+          {"direction":"ccw","segments":[{"type":"arc","cx":0.5,"cy":0.62,"rx":0.22,"ry":0.22,"from":-90,"to":-450}]}
+      ]}
+      }
+    },
+    {
+      "id": "u",
+      "speech": {"es":"u","en":"you"},
+      "words": {
+        "es": {"emoji":"🍇","word":"uvas","speech":"uvas"},
+        "en": {"emoji":"🌂","word":"umbrella","speech":"umbrella"}
+      },
+      "forms": {
+      "upper": {"glyph":"U","strokes":[
+          {"direction":"down","segments":[{"type":"line","points":[[0.3,0.15],[0.3,0.6]]},{"type":"arc","cx":0.5,"cy":0.6,"rx":0.2,"ry":0.25,"from":180,"to":0},{"type":"line","points":[[0.7,0.6],[0.7,0.15]]}]}
+      ]},
+      "lower": {"glyph":"u","strokes":[
+          {"direction":"down","segments":[{"type":"line","points":[[0.3,0.42],[0.3,0.65]]},{"type":"arc","cx":0.5,"cy":0.65,"rx":0.2,"ry":0.2,"from":180,"to":0},{"type":"line","points":[[0.7,0.65],[0.7,0.42]]}]},
+          {"direction":"down","segments":[{"type":"line","points":[[0.7,0.42],[0.7,0.85]]}]}
+      ]}
+      }
+    }
+  ]
+}

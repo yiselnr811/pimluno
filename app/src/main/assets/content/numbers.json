@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "pack": "numbers",
+  "kind": "number",
+  "items": [
+    {
+      "id": "0",
+      "value": 0,
+      "speech": {"es":"cero","en":"zero"},
+      "object": {"emoji":"🍎","name":{"es":"manzanas","en":"apples"}},
+      "forms": {
+      "digit": {"glyph":"0","strokes":[
+          {"direction":"ccw","segments":[{"type":"arc","cx":0.5,"cy":0.5,"rx":0.25,"ry":0.36,"from":-90,"to":-450}]}
+      ]}
+      }
+    },
+    {
+      "id": "1",
+      "value": 1,
+      "speech": {"es":"uno","en":"one"},
+      "object": {"emoji":"⭐","name":{"es":"estrella","en":"star"}},
+      "forms": {
+      "digit": {"glyph":"1","strokes":[
+          {"direction":"up_right","segments":[{"type":"line","points":[[0.36,0.3],[0.52,0.15],[0.52,0.85]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "2",
+      "value": 2,
+      "speech": {"es":"dos","en":"two"},
+      "object": {"emoji":"🐱","name":{"es":"gatos","en":"cats"}},
+      "forms": {
+      "digit": {"glyph":"2","strokes":[
+          {"direction":"up","segments":[{"type":"arc","cx":0.5,"cy":0.36,"rx":0.22,"ry":0.2,"from":180,"to":400},{"type":"line","points":[[0.669,0.489],[0.28,0.85],[0.74,0.85]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "3",
+      "value": 3,
+      "speech": {"es":"tres","en":"three"},
+      "object": {"emoji":"🍓","name":{"es":"fresas","en":"strawberries"}},
+      "forms": {
+      "digit": {"glyph":"3","strokes":[
+          {"direction":"up_right","segments":[{"type":"arc","cx":0.48,"cy":0.32,"rx":0.2,"ry":0.18,"from":-150,"to":90},{"type":"arc","cx":0.48,"cy":0.7,"rx":0.22,"ry":0.2,"from":-90,"to":150}]}
+      ]}
+      }
+    },
+    {
+      "id": "4",
+      "value": 4,
+      "speech": {"es":"cuatro","en":"four"},
+      "object": {"emoji":"🚗","name":{"es":"coches","en":"cars"}},
+      "forms": {
+      "digit": {"glyph":"4","strokes":[
+          {"direction":"down_left","segments":[{"type":"line","points":[[0.62,0.15],[0.25,0.62],[0.78,0.62]]}]},
+          {"direction":"down","segments":[{"type":"line","points":[[0.62,0.15],[0.62,0.88]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "5",
+      "value": 5,
+      "speech": {"es":"cinco","en":"five"},
+      "object": {"emoji":"🌸","name":{"es":"flores","en":"flowers"}},
+      "forms": {
+      "digit": {"glyph":"5","strokes":[
+          {"direction":"down","segments":[{"type":"line","points":[[0.32,0.15],[0.342,0.496]]},{"type":"arc","cx":0.48,"cy":0.66,"rx":0.24,"ry":0.2,"from":-125,"to":140}]},
+          {"direction":"right","segments":[{"type":"line","points":[[0.32,0.15],[0.72,0.15]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "6",
+      "value": 6,
+      "speech": {"es":"seis","en":"six"},
+      "object": {"emoji":"🐟","name":{"es":"peces","en":"fish"}},
+      "forms": {
+      "digit": {"glyph":"6","strokes":[
+          {"direction":"down_left","segments":[{"type":"line","points":[[0.58,0.15],[0.38,0.38],[0.28,0.62],[0.28,0.68]]},{"type":"arc","cx":0.5,"cy":0.68,"rx":0.22,"ry":0.2,"from":180,"to":-180}]}
+      ]}
+      }
+    },
+    {
+      "id": "7",
+      "value": 7,
+      "speech": {"es":"siete","en":"seven"},
+      "object": {"emoji":"🎈","name":{"es":"globos","en":"balloons"}},
+      "forms": {
+      "digit": {"glyph":"7","strokes":[
+          {"direction":"right","segments":[{"type":"line","points":[[0.28,0.18],[0.72,0.18],[0.42,0.88]]}]}
+      ]}
+      }
+    },
+    {
+      "id": "8",
+      "value": 8,
+      "speech": {"es":"ocho","en":"eight"},
+      "object": {"emoji":"🍪","name":{"es":"galletas","en":"cookies"}},
+      "forms": {
+      "digit": {"glyph":"8","strokes":[
+          {"direction":"up_left","segments":[{"type":"arc","cx":0.5,"cy":0.32,"rx":0.17,"ry":0.17,"from":-45,"to":-270},{"type":"arc","cx":0.5,"cy":0.68,"rx":0.19,"ry":0.19,"from":-90,"to":270}]}
+      ]}
+      }
+    },
+    {
+      "id": "9",
+      "value": 9,
+      "speech": {"es":"nueve","en":"nine"},
+      "object": {"emoji":"⚽","name":{"es":"pelotas","en":"balls"}},
+      "forms": {
+      "digit": {"glyph":"9","strokes":[
+          {"direction":"up_left","segments":[{"type":"arc","cx":0.5,"cy":0.35,"rx":0.2,"ry":0.2,"from":-60,"to":-360},{"type":"line","points":[[0.7,0.35],[0.68,0.7],[0.55,0.88]]}]}
+      ]}
+      }
+    }
+  ]
+}

@@ -52,4 +52,20 @@
     <string name="g_curve">What a nice shape!</string>
     <string name="g_scribble">So much energy! Lovely colors!</string>
     <string name="g_free">What a lovely drawing!</string>
+
+    <string name="loading">Loading…</string>
+    <string name="trace_title">Trace it!</string>
+    <string name="btn_listen">Listen</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_trace_it">Now write it with your finger!</string>
+    <string name="form_upper">Capital letters</string>
+    <string name="form_lower">Small letters</string>
+    <string name="game_hear">Listen and find</string>
+    <string name="game_picture">Picture and letter</string>
+    <string name="game_count">Count and find</string>
+    <string name="find_correct">Yes! Well done!</string>
+    <string name="find_try_again">Look again, you can do it!</string>
+    <string name="count_tap_hint">Tap each one to count!</string>
+    <string name="count_done">You counted them all!</string>
+    <string name="count_zero">Zero means none at all!</string>
 </resources>

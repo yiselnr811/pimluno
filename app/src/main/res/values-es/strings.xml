@@ -52,4 +52,20 @@
     <string name="g_curve">¡Qué bonita forma!</string>
     <string name="g_scribble">¡Cuánta energía! ¡Qué colores tan bonitos!</string>
     <string name="g_free">¡Qué dibujo tan bonito!</string>
+
+    <string name="loading">Cargando…</string>
+    <string name="trace_title">¡Trázalo!</string>
+    <string name="btn_listen">Escuchar</string>
+    <string name="btn_next">Siguiente</string>
+    <string name="btn_trace_it">¡Ahora escríbelo con tu dedo!</string>
+    <string name="form_upper">Mayúsculas</string>
+    <string name="form_lower">Minúsculas</string>
+    <string name="game_hear">Escucha y encuentra</string>
+    <string name="game_picture">Imagen y letra</string>
+    <string name="game_count">Cuenta y encuentra</string>
+    <string name="find_correct">¡Sí! ¡Muy bien!</string>
+    <string name="find_try_again">¡Mira otra vez, tú puedes!</string>
+    <string name="count_tap_hint">¡Toca cada uno para contar!</string>
+    <string name="count_done">¡Los contaste todos!</string>
+    <string name="count_zero">¡Cero significa ninguno!</string>
 </resources>

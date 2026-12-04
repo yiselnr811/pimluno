@@ -38,6 +38,7 @@ class StrokeTracker(val path: GuidePath, val difficulty: Difficulty) {
     }
 
     private val covered = BooleanArray(SEGMENTS)
+    private val stepSize: Float = min(MAX_STEP, path.length / (SEGMENTS * 2f))
 
     var started: Boolean = false
         private set
@@ -95,7 +96,7 @@ class StrokeTracker(val path: GuidePath, val difficulty: Difficulty) {
             return
         }
         // Densifica: un dedo rapido no deja huecos en la evaluacion.
-        val steps = max(1, ceil(dist(a, p) / MAX_STEP).toInt())
+        val steps = max(1, ceil(dist(a, p) / stepSize).toInt())
         for (k in 1..steps) sample(lerp(a, p, k / steps.toFloat()))
         lastRaw = p
     }
