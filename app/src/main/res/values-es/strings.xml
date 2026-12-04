@@ -6,10 +6,50 @@
     <string name="play">Jugar</string>
     <string name="activities_title">¿A qué jugamos?</string>
     <string name="back">Atrás</string>
+    <string name="act_strokes">Líneas</string>
     <string name="act_colors">Colores</string>
     <string name="act_numbers">Números</string>
     <string name="act_letters">Letras</string>
     <string name="act_shapes">Formas</string>
     <string name="coming_soon_title">¡Muy pronto!</string>
     <string name="coming_soon_body">Estamos preparando esta actividad con cariño.</string>
+
+    <string name="strokes_title">¡Dibujemos líneas!</string>
+    <string name="mode_free">Dibujo libre</string>
+    <string name="diff_easy">Fácil</string>
+    <string name="diff_medium">Medio</string>
+    <string name="diff_hard">Reto</string>
+    <string name="btn_again">Otra vez</string>
+    <string name="btn_clear">Borrar</string>
+
+    <string name="ex_vertical">Línea vertical</string>
+    <string name="ex_horizontal">Línea horizontal</string>
+    <string name="ex_slope_right">Diagonal derecha</string>
+    <string name="ex_slope_left">Diagonal izquierda</string>
+    <string name="ex_circle">Círculo</string>
+    <string name="ex_cross">Cruz</string>
+    <string name="ex_zigzag">Zigzag</string>
+    <string name="ex_wave">Ola</string>
+
+    <string name="fb_start">¡Toca la estrella grande para empezar!</string>
+    <string name="fb_progress">¡Muy bien, sigue así!</string>
+    <string name="fb_almost">¡Ya casi!</string>
+    <string name="fb_continue">¡Bien! Sigue desde el punto brillante.</string>
+    <string name="fb_hint">¡Hagámoslo juntos! ¡Sigue las flechas!</string>
+    <string name="fb_stroke_done">¡Muy bien! Ahora la siguiente línea.</string>
+    <string name="fb_done_mastered">¡Maravilloso! ¡Tu mano se movió con mucha suavidad!</string>
+    <string name="fb_done_completed">¡Lo lograste! Probemos otra vez para hacerlo aún más suave.</string>
+
+    <string name="free_title">¡Dibuja lo que quieras!</string>
+    <string name="free_hint">Dibuja con tu dedo.</string>
+    <string name="g_dot">¡Un puntito! ¡Qué bien!</string>
+    <string name="g_vertical">¡Una línea de arriba a abajo! ¡Genial!</string>
+    <string name="g_horizontal">¡Una línea de lado a lado! ¡Genial!</string>
+    <string name="g_diagonal">¡Una línea inclinada! ¡Genial!</string>
+    <string name="g_circle">¡Un círculo redondito! ¡Guau!</string>
+    <string name="g_zigzag">¡Zigzag! ¡Qué divertido!</string>
+    <string name="g_wave">¡Una línea con olas! ¡Preciosa!</string>
+    <string name="g_curve">¡Qué bonita forma!</string>
+    <string name="g_scribble">¡Cuánta energía! ¡Qué colores tan bonitos!</string>
+    <string name="g_free">¡Qué dibujo tan bonito!</string>
 </resources>

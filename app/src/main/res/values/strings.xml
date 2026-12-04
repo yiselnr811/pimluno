@@ -6,10 +6,50 @@
     <string name="play">Play</string>
     <string name="activities_title">What shall we play?</string>
     <string name="back">Back</string>
+    <string name="act_strokes">Lines</string>
     <string name="act_colors">Colors</string>
     <string name="act_numbers">Numbers</string>
     <string name="act_letters">Letters</string>
     <string name="act_shapes">Shapes</string>
     <string name="coming_soon_title">Coming soon!</string>
     <string name="coming_soon_body">This activity is being prepared with care.</string>
+
+    <string name="strokes_title">Let us draw lines!</string>
+    <string name="mode_free">Free drawing</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Challenge</string>
+    <string name="btn_again">Again</string>
+    <string name="btn_clear">Clear</string>
+
+    <string name="ex_vertical">Vertical line</string>
+    <string name="ex_horizontal">Horizontal line</string>
+    <string name="ex_slope_right">Diagonal right</string>
+    <string name="ex_slope_left">Diagonal left</string>
+    <string name="ex_circle">Circle</string>
+    <string name="ex_cross">Cross</string>
+    <string name="ex_zigzag">Zigzag</string>
+    <string name="ex_wave">Wave</string>
+
+    <string name="fb_start">Touch the big star to begin!</string>
+    <string name="fb_progress">Great, keep going!</string>
+    <string name="fb_almost">Almost there!</string>
+    <string name="fb_continue">Nice! Continue from the glowing dot.</string>
+    <string name="fb_hint">Let us do it together. Follow the arrows!</string>
+    <string name="fb_stroke_done">Well done! Now the next line.</string>
+    <string name="fb_done_mastered">Wonderful! Your hand moved so smoothly!</string>
+    <string name="fb_done_completed">You did it! Let us try again to make it even smoother.</string>
+
+    <string name="free_title">Draw anything you like!</string>
+    <string name="free_hint">Draw with your finger.</string>
+    <string name="g_dot">A little dot! Nice!</string>
+    <string name="g_vertical">A line going up and down! Great!</string>
+    <string name="g_horizontal">A line going side to side! Great!</string>
+    <string name="g_diagonal">A slanted line! Great!</string>
+    <string name="g_circle">A round circle! Wow!</string>
+    <string name="g_zigzag">Zigzag! So fun!</string>
+    <string name="g_wave">A wavy line! Lovely!</string>
+    <string name="g_curve">What a nice shape!</string>
+    <string name="g_scribble">So much energy! Lovely colors!</string>
+    <string name="g_free">What a lovely drawing!</string>
 </resources>
