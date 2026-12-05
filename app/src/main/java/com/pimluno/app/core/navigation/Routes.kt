@@ -13,6 +13,10 @@ object Routes {
     const val FIND = "find/{prompt}/{form}"
     const val GLYPH_TRACE = "glyph/{key}/{difficulty}"
 
+    const val PIM = "pim"
+    const val CATERPILLAR = "game/caterpillar"
+    const val ROCKET = "game/rocket"
+
     fun activity(id: String) = "activity/$id"
     fun trace(exerciseId: String, difficulty: String) = "trace/$exerciseId/$difficulty"
     fun learn(kind: String) = "learn/$kind"

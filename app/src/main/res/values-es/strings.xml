@@ -11,6 +11,9 @@
     <string name="act_numbers">Números</string>
     <string name="act_letters">Letras</string>
     <string name="act_shapes">Formas</string>
+    <string name="act_caterpillar">La Oruga Aventurera</string>
+    <string name="act_rocket">El Cohete de las Letras</string>
+    <string name="act_pim">Pim y mis estrellas</string>
     <string name="coming_soon_title">¡Muy pronto!</string>
     <string name="coming_soon_body">Estamos preparando esta actividad con cariño.</string>
 
@@ -68,4 +71,27 @@
     <string name="count_tap_hint">¡Toca cada uno para contar!</string>
     <string name="count_done">¡Los contaste todos!</string>
     <string name="count_zero">¡Cero significa ninguno!</string>
+
+    <string name="pim_hello">¡Hola! ¡Soy Pim!</string>
+    <string name="pim_stars_title">Mis estrellas</string>
+    <string name="pim_worlds_title">Mundos</string>
+    <string name="pim_outfit">El look de Pim</string>
+    <string name="pim_sound">Sonidos</string>
+    <string name="world_garden">Jardín</string>
+    <string name="world_forest">Bosque</string>
+    <string name="world_space">Espacio</string>
+    <string name="world_ocean">Océano</string>
+    <string name="world_open">Abierto</string>
+    <string name="world_stars_needed">Faltan %1$d estrellas para abrir</string>
+    <string name="world_locked_title">Este mundo aún duerme</string>
+    <string name="world_locked_body">¡Junta estrellas en otras actividades y se abrirá!</string>
+    <string name="world_unlocked">¡Nuevo mundo: %1$s!</string>
+    <string name="acc_none">Ninguno</string>
+    <string name="acc_hat">Gorro de fiesta</string>
+    <string name="acc_antenna">Antena estelar</string>
+    <string name="acc_goggles">Gafas de buceo</string>
+    <string name="celebrate_great">¡Muy bien!</string>
+    <string name="celebrate_practice">¡Buena práctica!</string>
+    <string name="journey_done_cat">¡La oruga se convirtió en mariposa!</string>
+    <string name="journey_done_rocket">¡El cohete llegó al planeta!</string>
 </resources>
