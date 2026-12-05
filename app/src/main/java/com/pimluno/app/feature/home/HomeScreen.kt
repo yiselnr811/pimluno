@@ -42,7 +42,7 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit) {
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
-                painter = painterResource(R.drawable.ic_launcher),
+                painter = painterResource(R.drawable.pimluno_home_icon),
                 contentDescription = null,
                 modifier = Modifier.size(160.dp).clip(RoundedCornerShape(36.dp)),
             )
@@ -53,6 +53,15 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit) {
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.primary,
             )
+            Spacer(Modifier.height(8.dp))
+            Image(
+                painter = painterResource(R.drawable.pimluno_label),
+                contentDescription = "Identidad visual de PIMLUNO",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(72.dp),
+            )
+            Spacer(Modifier.height(8.dp))
             Text(
                 stringResource(R.string.tagline),
                 style = MaterialTheme.typography.titleMedium,
