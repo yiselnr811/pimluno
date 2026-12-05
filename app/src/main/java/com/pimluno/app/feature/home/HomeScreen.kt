@@ -65,7 +65,7 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit, onParents: () -
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
-                painter = painterResource(R.drawable.ic_launcher),
+                painter = painterResource(R.mipmap.ic_launcher),
                 contentDescription = null,
                 modifier = Modifier.size(160.dp).clip(RoundedCornerShape(36.dp)),
             )
