@@ -21,12 +21,12 @@ class ProgressAnalyzerTest {
 
     @Test fun emptyProgress_everythingNotStarted() {
         val r = report()
-        assertEquals(20, r.items.size)
+        assertEquals(30, r.items.size)
         assertTrue(r.items.all { it.status == Mastery.NOT_STARTED })
         assertTrue(r.skills.values.all { it == 0 })
         assertTrue(r.needsPractice.isEmpty())
-        assertEquals(5, r.groups.getValue(ProgressGroup.LETTERS_UPPER).total)
-        assertEquals(5, r.groups.getValue(ProgressGroup.LETTERS_LOWER).total)
+        assertEquals(10, r.groups.getValue(ProgressGroup.LETTERS_UPPER).total)
+        assertEquals(10, r.groups.getValue(ProgressGroup.LETTERS_LOWER).total)
         assertEquals(10, r.groups.getValue(ProgressGroup.NUMBERS).total)
     }
 

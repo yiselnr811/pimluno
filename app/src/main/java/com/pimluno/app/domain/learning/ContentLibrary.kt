@@ -2,7 +2,17 @@ package com.pimluno.app.domain.learning
 
 /** Todo el contenido cargado. Las claves duplicadas entre paquetes se descartan (gana la primera). */
 class ContentLibrary(all: List<LearningItem>) {
-    val items: List<LearningItem> = all.distinctBy { it.key }
+    val items: List<LearningItem> = all.distinctBy { it.key }.sortedWith(
+        compareBy<LearningItem> { it.kind.ordinal }
+            .thenBy { it.form.ordinal }
+            .thenBy {
+                if (it.kind == ItemKind.NUMBER) {
+                    it.value ?: Int.MAX_VALUE
+                } else {
+                    it.glyph.lowercase().firstOrNull()?.code ?: Int.MAX_VALUE
+                }
+            }
+    )
 
     fun byKind(kind: ItemKind, form: GlyphForm? = null): List<LearningItem> =
         items.filter { it.kind == kind && (form == null || it.form == form) }

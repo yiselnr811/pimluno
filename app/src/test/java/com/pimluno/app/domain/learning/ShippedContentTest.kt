@@ -58,7 +58,7 @@ class ShippedContentTest {
     @Test fun library_nextWalksTheListInOrder() {
         val lib = ShippedContent.library()
         val a = lib.find("letter_a_upper")!!
-        assertEquals("letter_e_upper", lib.next(a)!!.key)
+        assertEquals("letter_b_upper", lib.next(a)!!.key)
         val u = lib.find("letter_u_upper")!!
         assertEquals(null, lib.next(u)) // no salta a minusculas
         assertEquals("num_1", lib.next(lib.number(0)!!)!!.key)
