@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "pack": "letters_h_to_n",
+  "kind": "letter",
+  "items": [
+    {
+      "id": "h",
+      "speech": {
+        "es": "hache",
+        "en": "aitch"
+      },
+      "words": {
+        "es": {
+          "emoji": "🍦",
+          "word": "helado",
+          "speech": "helado"
+        },
+        "en": {
+          "emoji": "🏠",
+          "word": "house",
+          "speech": "house"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "H",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.15
+                    ],
+                    [
+                      0.25,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.72,
+                      0.15
+                    ],
+                    [
+                      0.72,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.5
+                    ],
+                    [
+                      0.72,
+                      0.5
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "h",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.15
+                    ],
+                    [
+                      0.3,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.48
+                    ],
+                    [
+                      0.43,
+                      0.36
+                    ],
+                    [
+                      0.6,
+                      0.36
+                    ],
+                    [
+                      0.72,
+                      0.48
+                    ],
+                    [
+                      0.72,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "j",
+      "speech": {
+        "es": "jota",
+        "en": "jay"
+      },
+      "words": {
+        "es": {
+          "emoji": "🦒",
+          "word": "jirafa",
+          "speech": "jirafa"
+        },
+        "en": {
+          "emoji": "🫙",
+          "word": "jar",
+          "speech": "jar"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "J",
+          "strokes": [
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.15
+                    ],
+                    [
+                      0.72,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.72,
+                      0.15
+                    ],
+                    [
+                      0.72,
+                      0.62
+                    ],
+                    [
+                      0.66,
+                      0.78
+                    ],
+                    [
+                      0.52,
+                      0.85
+                    ],
+                    [
+                      0.36,
+                      0.78
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "j",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.6,
+                      0.35
+                    ],
+                    [
+                      0.6,
+                      0.7
+                    ],
+                    [
+                      0.54,
+                      0.83
+                    ],
+                    [
+                      0.4,
+                      0.88
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "k",
+      "speech": {
+        "es": "ka",
+        "en": "kay"
+      },
+      "words": {
+        "es": {
+          "emoji": "🐨",
+          "word": "koala",
+          "speech": "koala"
+        },
+        "en": {
+          "emoji": "🪁",
+          "word": "kite",
+          "speech": "kite"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "K",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.28,
+                      0.15
+                    ],
+                    [
+                      0.28,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.28,
+                      0.5
+                    ],
+                    [
+                      0.72,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.28,
+                      0.5
+                    ],
+                    [
+                      0.72,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "k",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.32,
+                      0.15
+                    ],
+                    [
+                      0.32,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.32,
+                      0.58
+                    ],
+                    [
+                      0.68,
+                      0.32
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.45,
+                      0.48
+                    ],
+                    [
+                      0.72,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "l",
+      "speech": {
+        "es": "ele",
+        "en": "el"
+      },
+      "words": {
+        "es": {
+          "emoji": "🌙",
+          "word": "luna",
+          "speech": "luna"
+        },
+        "en": {
+          "emoji": "🦁",
+          "word": "lion",
+          "speech": "lion"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "L",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.15
+                    ],
+                    [
+                      0.3,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.85
+                    ],
+                    [
+                      0.75,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "l",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.48,
+                      0.15
+                    ],
+                    [
+                      0.48,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m",
+      "speech": {
+        "es": "eme",
+        "en": "em"
+      },
+      "words": {
+        "es": {
+          "emoji": "✋",
+          "word": "mano",
+          "speech": "mano"
+        },
+        "en": {
+          "emoji": "🌙",
+          "word": "moon",
+          "speech": "moon"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "M",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.22,
+                      0.15
+                    ],
+                    [
+                      0.22,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.22,
+                      0.85
+                    ],
+                    [
+                      0.43,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.43,
+                      0.15
+                    ],
+                    [
+                      0.64,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.78,
+                      0.15
+                    ],
+                    [
+                      0.78,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "m",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.38
+                    ],
+                    [
+                      0.25,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.52
+                    ],
+                    [
+                      0.38,
+                      0.38
+                    ],
+                    [
+                      0.5,
+                      0.52
+                    ],
+                    [
+                      0.5,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.52
+                    ],
+                    [
+                      0.63,
+                      0.38
+                    ],
+                    [
+                      0.75,
+                      0.52
+                    ],
+                    [
+                      0.75,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n",
+      "speech": {
+        "es": "ene",
+        "en": "en"
+      },
+      "words": {
+        "es": {
+          "emoji": "☁️",
+          "word": "nube",
+          "speech": "nube"
+        },
+        "en": {
+          "emoji": "🪺",
+          "word": "nest",
+          "speech": "nest"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "N",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.15
+                    ],
+                    [
+                      0.25,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.85
+                    ],
+                    [
+                      0.72,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.72,
+                      0.15
+                    ],
+                    [
+                      0.72,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "n",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.35
+                    ],
+                    [
+                      0.3,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.52
+                    ],
+                    [
+                      0.43,
+                      0.38
+                    ],
+                    [
+                      0.6,
+                      0.38
+                    ],
+                    [
+                      0.73,
+                      0.52
+                    ],
+                    [
+                      0.73,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
