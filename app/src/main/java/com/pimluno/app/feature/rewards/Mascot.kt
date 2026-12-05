@@ -33,17 +33,20 @@ private val Blue = Color(0xFF3B6FD4)
  */
 @Composable
 fun Mascot(stage: Int, accessory: String, lift: Float, modifier: Modifier = Modifier) {
-    val animate = remember { true }
     val ctx = LocalContext.current
     val allowMotion = remember { animationsEnabled(ctx) }
-    val transition = rememberInfiniteTransition(label = "pim")
-    val bob by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "bob",
-    )
-    val idle = if (animate && allowMotion) bob else 0.5f
+    val idle = if (allowMotion) {
+        val transition = rememberInfiniteTransition(label = "pim")
+        val bob by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "bob",
+        )
+        bob
+    } else {
+        0.5f
+    }
 
     Canvas(modifier.aspectRatio(1f)) {
         val w = size.width
