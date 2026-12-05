@@ -5,6 +5,10 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.pimluno.app.core.locale.AppLanguage
+import com.pimluno.app.domain.parents.DataArea
+import com.pimluno.app.domain.parents.ResetScope
+import com.pimluno.app.domain.progress.UsageCodec
+import com.pimluno.app.domain.progress.UsageLog
 import com.pimluno.app.domain.rewards.GameId
 import com.pimluno.app.domain.rewards.RewardCodec
 import com.pimluno.app.domain.rewards.RewardEngine
@@ -18,11 +22,15 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore(name = "pimluno_prefs")
 
-/** Unico punto de acceso a preferencias locales (DataStore). Todo se guarda solo en el telefono. */
+/**
+ * Unico punto de acceso a los datos locales (DataStore). Nada sale del telefono.
+ * Se guardan solo contadores: sin nombres, fotos, voz, dibujos ni identificadores.
+ */
 class PreferencesRepository(private val context: Context) {
     private val languageKey = stringPreferencesKey("language")
     private val strokeKey = stringPreferencesKey("stroke_progress")
     private val rewardKey = stringPreferencesKey("rewards_state")
+    private val usageKey = stringPreferencesKey("usage_log")
 
     val language: Flow<String> =
         context.dataStore.data.map { AppLanguage.normalize(it[languageKey]) }
@@ -32,6 +40,9 @@ class PreferencesRepository(private val context: Context) {
 
     val rewardState: Flow<RewardState> =
         context.dataStore.data.map { RewardCodec.decode(it[rewardKey]) }
+
+    val usageLog: Flow<UsageLog> =
+        context.dataStore.data.map { UsageCodec.decode(it[usageKey]) }
 
     suspend fun setLanguage(code: String) {
         context.dataStore.edit { it[languageKey] = AppLanguage.normalize(code) }
@@ -93,6 +104,27 @@ class PreferencesRepository(private val context: Context) {
         context.dataStore.edit { prefs ->
             val s = RewardCodec.decode(prefs[rewardKey])
             prefs[rewardKey] = RewardCodec.encode(s.copy(soundOn = on))
+        }
+    }
+
+    /** Suma segundos de uso al dia indicado (solo se conservan 14 dias). */
+    suspend fun addUsage(epochDay: Int, seconds: Int) {
+        if (seconds <= 0) return
+        context.dataStore.edit { prefs ->
+            prefs[usageKey] = UsageCodec.encode(UsageCodec.decode(prefs[usageKey]).add(epochDay, seconds))
+        }
+    }
+
+    /** Reinicio controlado (solo se llama tras confirmacion de un adulto). El idioma no se toca. */
+    suspend fun reset(scope: ResetScope) {
+        context.dataStore.edit { prefs ->
+            if (DataArea.LEARNING in scope.clears) prefs.remove(strokeKey)
+            if (DataArea.USAGE in scope.clears) prefs.remove(usageKey)
+            if (DataArea.REWARDS in scope.clears) {
+                // se conserva solo la preferencia de sonido de la familia
+                val keepSound = RewardCodec.decode(prefs[rewardKey]).soundOn
+                prefs[rewardKey] = RewardCodec.encode(RewardState(soundOn = keepSound))
+            }
         }
     }
 }

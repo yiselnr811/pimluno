@@ -2,6 +2,7 @@ package com.pimluno.app.feature.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,15 +21,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pimluno.app.R
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private const val PARENT_HOLD_MS = 2000L
+
+/** Se activa solo tras MANTENER pulsado `ms`: un toque o un arrastre accidental no hace nada. */
+private fun Modifier.holdToActivate(ms: Long, onHeld: () -> Unit): Modifier = pointerInput(Unit) {
+    detectTapGestures(
+        onPress = {
+            coroutineScope {
+                val job = launch {
+                    delay(ms)
+                    onHeld()
+                }
+                tryAwaitRelease()
+                job.cancel()
+            }
+        },
+    )
+}
 
 @Composable
-fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit) {
+fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit, onParents: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -42,7 +65,7 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit) {
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
-                painter = painterResource(R.drawable.pimluno_home_icon),
+                painter = painterResource(R.drawable.ic_launcher),
                 contentDescription = null,
                 modifier = Modifier.size(160.dp).clip(RoundedCornerShape(36.dp)),
             )
@@ -53,15 +76,6 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit) {
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Spacer(Modifier.height(8.dp))
-            Image(
-                painter = painterResource(R.drawable.pimluno_label),
-                contentDescription = "Identidad visual de PIMLUNO",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(72.dp),
-            )
-            Spacer(Modifier.height(8.dp))
             Text(
                 stringResource(R.string.tagline),
                 style = MaterialTheme.typography.titleMedium,
@@ -73,11 +87,21 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit) {
                 textAlign = TextAlign.Center,
             )
         }
-        Button(
-            onClick = onPlay,
-            modifier = Modifier.fillMaxWidth().height(72.dp),
-        ) {
-            Text(stringResource(R.string.play), style = MaterialTheme.typography.titleLarge)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Button(
+                onClick = onPlay,
+                modifier = Modifier.fillMaxWidth().height(72.dp),
+            ) {
+                Text(stringResource(R.string.play), style = MaterialTheme.typography.titleLarge)
+            }
+            Spacer(Modifier.height(20.dp))
+            // Acceso para adultos: discreto y protegido (mantener 2 s + puerta de calculo).
+            Text(
+                "⚙ " + stringResource(R.string.parents_hold_hint),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f),
+                modifier = Modifier.holdToActivate(PARENT_HOLD_MS, onParents).padding(12.dp),
+            )
         }
     }
 }

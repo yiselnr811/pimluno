@@ -1,12 +1,16 @@
 package com.pimluno.app.core.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -21,6 +25,10 @@ import com.pimluno.app.domain.learning.ContentLibrary
 import com.pimluno.app.domain.learning.GlyphForm
 import com.pimluno.app.domain.learning.ItemKind
 import com.pimluno.app.domain.learning.PromptKind
+import com.pimluno.app.domain.progress.DayClock
+import com.pimluno.app.domain.progress.ProgressAnalyzer
+import com.pimluno.app.domain.progress.SessionClock
+import com.pimluno.app.domain.progress.UsageLog
 import com.pimluno.app.domain.rewards.GameId
 import com.pimluno.app.domain.rewards.RewardState
 import com.pimluno.app.domain.rewards.Worlds
@@ -37,6 +45,8 @@ import com.pimluno.app.feature.learning.FindGameScreen
 import com.pimluno.app.feature.learning.LearnItemScreen
 import com.pimluno.app.feature.learning.LearnMenuScreen
 import com.pimluno.app.feature.learning.LoadingScreen
+import com.pimluno.app.feature.parents.ParentGateScreen
+import com.pimluno.app.feature.parents.ParentPanelScreen
 import com.pimluno.app.feature.rewards.CelebrationHost
 import com.pimluno.app.feature.rewards.PimScreen
 import com.pimluno.app.feature.strokes.FreeDrawScreen
@@ -45,6 +55,7 @@ import com.pimluno.app.feature.strokes.TraceScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.TimeZone
 
 @Composable
 fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
@@ -63,11 +74,33 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
         value = withContext(Dispatchers.IO) { ContentLoader.load(appContext) }
     }
 
+    // Duracion ORIENTATIVA de uso: suma el tiempo en primer plano por dia (solo minutos, 14 dias).
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        var startedAt = 0L
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> startedAt = System.currentTimeMillis()
+                Lifecycle.Event.ON_PAUSE -> if (startedAt > 0L) {
+                    val now = System.currentTimeMillis()
+                    val secs = SessionClock.seconds(startedAt, now)
+                    val day = DayClock.epochDay(now, TimeZone.getDefault().getOffset(now))
+                    startedAt = 0L
+                    scope.launch { repo.addUsage(day, secs) }
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     NavHost(navController = nav, startDestination = Routes.HOME) {
         composable(Routes.HOME) {
             HomeScreen(
                 onPlay = { nav.navigate(Routes.ACTIVITIES) },
                 onToggleLanguage = onToggleLanguage,
+                onParents = { nav.navigate(Routes.PARENT_GATE) },
             )
         }
         composable(Routes.ACTIVITIES) {
@@ -90,7 +123,7 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
             ComingSoonScreen(onBack = { nav.popBackStack() })
         }
 
-        // ---- Fase 2: motor de trazos (ahora con recompensas) ----
+        // ---- Fase 2: motor de trazos (con recompensas) ----
         composable(Routes.STROKES) {
             val progress by repo.strokeProgress.collectAsState(initial = emptyMap<String, ExerciseProgress>())
             StrokesHomeScreen(
@@ -228,6 +261,39 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
         }
         composable(Routes.ROCKET) {
             GameRoute(GameId.ROCKET, library, rewardsOrNull, repo, speech, sound) { nav.popBackStack() }
+        }
+
+        // ---- Fase 5: panel parental (siempre detras de la puerta) ----
+        composable(Routes.PARENT_GATE) {
+            ParentGateScreen(
+                onBack = { nav.popBackStack() },
+                onSuccess = {
+                    nav.navigate(Routes.PARENTS) { popUpTo(Routes.PARENT_GATE) { inclusive = true } }
+                },
+            )
+        }
+        composable(Routes.PARENTS) {
+            val lib = library
+            if (lib == null) {
+                LoadingScreen()
+            } else {
+                val progress by repo.strokeProgress.collectAsState(initial = emptyMap<String, ExerciseProgress>())
+                val usageLog by repo.usageLog.collectAsState(initial = UsageLog())
+                val storedLanguage by repo.language.collectAsState(initial = "system")
+                val now = System.currentTimeMillis()
+                val today = DayClock.epochDay(now, TimeZone.getDefault().getOffset(now))
+                val report = remember(lib, progress, rewards) { ProgressAnalyzer.analyze(lib, progress, rewards) }
+                ParentPanelScreen(
+                    report = report,
+                    usage = usageLog.summary(today),
+                    today = today,
+                    language = storedLanguage,
+                    onBack = { nav.popBackStack() },
+                    onLanguage = { code -> scope.launch { repo.setLanguage(code) } },
+                    onPractice = { key -> nav.navigate(Routes.learnItem(key)) },
+                    onReset = { resetScope -> scope.launch { repo.reset(resetScope) } },
+                )
+            }
         }
     }
 }

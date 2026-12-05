@@ -8,7 +8,8 @@ Aplicación educativa infantil (3–6 años), en español e inglés. 100% offlin
 - **Fase 1** (fundación): inicio, selección de actividades, idioma ES/EN, DataStore, CI.
 - **Fase 2** (motor de trazos): dibujo táctil, modo guiado y libre, 3 niveles, evaluación tolerante (*terminado* vs *dominio*).
 - **Fase 3** (letras y números): contenido JSON offline, orden y dirección de trazos, pronunciación, asociaciones, juegos de reconocimiento.
-- **Fase 4** (gamificación): mascota Pim, colección de estrellas, mundos desbloqueables, La Oruga Aventurera, El Cohete de las Letras, celebraciones calmadas y sonidos suaves. Sin castigos, vidas, temporizadores ni competición.
-- Documentación: [`ARCHITECTURE`](docs/ARCHITECTURE.md) · [`STROKE_ENGINE`](docs/STROKE_ENGINE.md) · [`CONTENT_FORMAT`](docs/CONTENT_FORMAT.md) · [`GAMIFICATION`](docs/GAMIFICATION.md) · [`MAINTENANCE`](docs/MAINTENANCE.md)
+- **Fase 4** (gamificación): mascota Pim, estrellas, mundos, La Oruga Aventurera, El Cohete de las Letras, celebraciones calmadas. Sin castigos, vidas ni temporizadores.
+- **Fase 5** (progreso y control parental): panel para padres protegido, progreso por letras/números, movimientos practicados, repaso sugerido, tiempo orientativo, reinicio controlado. Todo local; sin cuentas, rastreadores ni servidores.
+- Documentación: [`ARCHITECTURE`](docs/ARCHITECTURE.md) · [`STROKE_ENGINE`](docs/STROKE_ENGINE.md) · [`CONTENT_FORMAT`](docs/CONTENT_FORMAT.md) · [`GAMIFICATION`](docs/GAMIFICATION.md) · [`PARENTS_PRIVACY`](docs/PARENTS_PRIVACY.md) · [`MAINTENANCE`](docs/MAINTENANCE.md)
 
 La APK debug se descarga desde **Actions → Android CI → Artifacts → pimluno-debug-apk**.

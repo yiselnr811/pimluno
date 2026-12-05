@@ -17,6 +17,10 @@ object Routes {
     const val CATERPILLAR = "game/caterpillar"
     const val ROCKET = "game/rocket"
 
+    // El panel parental solo es alcanzable desde la puerta: no existe un enlace directo.
+    const val PARENT_GATE = "parents/gate"
+    const val PARENTS = "parents/panel"
+
     fun activity(id: String) = "activity/$id"
     fun trace(exerciseId: String, difficulty: String) = "trace/$exerciseId/$difficulty"
     fun learn(kind: String) = "learn/$kind"
