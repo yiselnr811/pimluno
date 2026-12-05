@@ -22,6 +22,16 @@ class DirectionalityTest {
 
     /** Orden y direccion de cada trazo, fijados a proposito: cambiarlos exige cambiar esta tabla. */
     private val golden: Map<String, List<String>> = mapOf(
+        "letter_b_upper" to listOf("down", "right", "right"),
+        "letter_b_lower" to listOf("down", "up_right"),
+        "letter_c_upper" to listOf("up_left"),
+        "letter_c_lower" to listOf("up_left"),
+        "letter_d_upper" to listOf("down", "right"),
+        "letter_d_lower" to listOf("ccw", "up"),
+        "letter_f_upper" to listOf("down", "right", "right"),
+        "letter_f_lower" to listOf("down_left", "right", "right"),
+        "letter_g_upper" to listOf("up_left", "right"),
+        "letter_g_lower" to listOf("ccw", "down"),
         "letter_a_upper" to listOf("down_left", "down_right", "right"),
         "letter_a_lower" to listOf("ccw", "down"),
         "letter_e_upper" to listOf("down", "right", "right", "right"),
