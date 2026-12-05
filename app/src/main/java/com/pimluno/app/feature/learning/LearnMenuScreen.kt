@@ -34,6 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.pimluno.app.R
 import com.pimluno.app.domain.learning.ContentLibrary
 import com.pimluno.app.domain.learning.GlyphForm
@@ -102,7 +104,7 @@ fun LearnMenuScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 items(list, key = { it.key }) { item ->
-                    GlyphCard(item, badge(item, progress)) { onOpenItem(item) }
+                    GlyphCard(item, badge(item, progress), stringResource(badgeDescription(item, progress))) { onOpenItem(item) }
                 }
             }
         }
@@ -119,12 +121,14 @@ private fun FormButton(labelRes: Int, selected: Boolean, modifier: Modifier, onC
 }
 
 @Composable
-private fun GlyphCard(item: LearningItem, badge: String, onClick: () -> Unit) {
+private fun GlyphCard(item: LearningItem, badge: String, progressDescription: String, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = CardPurple),
-        modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+        modifier = Modifier.fillMaxWidth().aspectRatio(1f).semantics {
+            contentDescription = "${item.glyph}. $progressDescription"
+        },
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(item.glyph, fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
@@ -144,4 +148,17 @@ private fun badge(item: LearningItem, progress: Map<String, ExerciseProgress>): 
     val done = all.any { it.completions > 0 }
     val mastered = all.any { it.isMastered }
     return (if (done) "✓" else "") + (if (mastered) "★" else "")
+}
+
+
+/** Descripcion textual del progreso para lectores de pantalla. */
+private fun badgeDescription(item: LearningItem, progress: Map<String, ExerciseProgress>): Int {
+    val all = Difficulty.entries.mapNotNull { progress[ProgressCodec.key(item.key, it)] }
+    val done = all.any { it.completions > 0 }
+    val mastered = all.any { it.isMastered }
+    return when {
+        mastered -> R.string.progress_badge_mastered
+        done -> R.string.progress_badge_completed
+        else -> R.string.progress_badge_not_started
+    }
 }

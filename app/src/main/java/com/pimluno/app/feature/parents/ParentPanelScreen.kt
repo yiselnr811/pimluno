@@ -35,6 +35,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.mergeDescendants
+import androidx.compose.ui.semantics.semantics
 import com.pimluno.app.R
 import com.pimluno.app.domain.parents.ResetScope
 import com.pimluno.app.domain.progress.DayClock
@@ -213,14 +216,18 @@ private fun GroupBlock(title: String, group: ProgressGroup, report: ProgressRepo
 
 @Composable
 private fun StatusChip(ip: ItemProgress) {
-    val (color, symbol) = when (ip.status) {
-        Mastery.CONSOLIDATED -> Mint.copy(alpha = 0.5f) to "✓"
-        Mastery.LEARNING -> Sun.copy(alpha = 0.45f) to "•"
-        Mastery.NEEDS_PRACTICE -> Peach.copy(alpha = 0.6f) to "↻"
-        Mastery.NOT_STARTED -> Grey to "–"
+    val (color, symbol, labelRes) = when (ip.status) {
+        Mastery.CONSOLIDATED -> Triple(Mint.copy(alpha = 0.5f), "✓", R.string.status_consolidated)
+        Mastery.LEARNING -> Triple(Sun.copy(alpha = 0.45f), "•", R.string.status_learning)
+        Mastery.NEEDS_PRACTICE -> Triple(Peach.copy(alpha = 0.6f), "↻", R.string.status_needs_practice)
+        Mastery.NOT_STARTED -> Triple(Grey, "–", R.string.status_not_started)
     }
+    val description = stringResource(
+        R.string.status_chip_description, ip.item.glyph, stringResource(labelRes)
+    )
     Box(
-        Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(color),
+        Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(color)
+            .semantics(mergeDescendants = true) { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

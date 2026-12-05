@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,10 +25,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pimluno.app.R
+import com.pimluno.app.core.audio.currentLanguage
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -52,6 +59,9 @@ private fun Modifier.holdToActivate(ms: Long, onHeld: () -> Unit): Modifier = po
 
 @Composable
 fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit, onParents: () -> Unit) {
+    val language = currentLanguage()
+    val parentDescription = stringResource(R.string.parents_hold_accessibility)
+    val parentActionLabel = stringResource(R.string.parents_accessibility_action)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -61,7 +71,12 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit, onParents: () -
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-            TextButton(onClick = onToggleLanguage) { Text("ES | EN") }
+            TextButton(onClick = onToggleLanguage) {
+                Text(stringResource(
+                    if (language == "es") R.string.language_button_es
+                    else R.string.language_button_en
+                ))
+            }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
@@ -100,7 +115,19 @@ fun HomeScreen(onPlay: () -> Unit, onToggleLanguage: () -> Unit, onParents: () -
                 "⚙ " + stringResource(R.string.parents_hold_hint),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.45f),
-                modifier = Modifier.holdToActivate(PARENT_HOLD_MS, onParents).padding(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = parentDescription
+                        onClick(label = parentActionLabel) {
+                            onParents()
+                            true
+                        }
+                    }
+                    .holdToActivate(PARENT_HOLD_MS, onParents)
+                    .padding(12.dp),
             )
         }
     }
