@@ -7,9 +7,12 @@ class ContentLibrary(all: List<LearningItem>) {
             .thenBy { it.form.ordinal }
             .thenBy {
                 if (it.kind == ItemKind.NUMBER) {
-                    it.value ?: Int.MAX_VALUE
+                    (it.value ?: Int.MAX_VALUE).toDouble()
                 } else {
-                    it.glyph.lowercase().firstOrNull()?.code ?: Int.MAX_VALUE
+                    it.glyph.lowercase().firstOrNull()?.let { letter ->
+                        if (letter == 'ñ') 'n'.code + 0.5
+                        else letter.code.toDouble()
+                    } ?: Double.MAX_VALUE
                 }
             }
     )

@@ -84,8 +84,15 @@ class ShippedContentTest {
         val lib = ShippedContent.library()
         val a = lib.find("letter_a_upper")!!
         assertEquals("letter_b_upper", lib.next(a)!!.key)
+        val n = lib.find("letter_n_upper")!!
+        assertEquals("letter_enye_upper", lib.next(n)!!.key)
+
+        val enye = lib.find("letter_enye_upper")!!
+        assertEquals("letter_o_upper", lib.next(enye)!!.key)
+
         val u = lib.find("letter_u_upper")!!
-        assertEquals(null, lib.next(u)) // no salta a minusculas
+        assertEquals("letter_v_upper", lib.next(u)!!.key)
+
         assertEquals("num_1", lib.next(lib.number(0)!!)!!.key)
     }
 }
