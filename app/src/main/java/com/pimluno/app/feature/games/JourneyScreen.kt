@@ -59,14 +59,15 @@ private val Ink = Color(0xFF2B2250)
 fun JourneyScreen(
     game: GameId,
     library: ContentLibrary,
+    language: String,
     speech: SpeechPlayer,
     sound: SoundPlayer,
     onJourneyDone: () -> Unit,
     onBack: () -> Unit,
 ) {
     var attempt by remember { mutableIntStateOf(0) }
-    val plan = remember(attempt, library) {
-        val planner = GamePlanner(library, Random(System.nanoTime()))
+    val plan = remember(attempt, library, language) {
+        val planner = GamePlanner(library, Random(System.nanoTime()), language)
         if (game == GameId.CATERPILLAR) planner.caterpillar() else planner.rocket()
     }
     var index by remember(attempt) { mutableIntStateOf(0) }

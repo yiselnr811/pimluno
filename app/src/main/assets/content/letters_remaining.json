@@ -1,0 +1,1485 @@
+{
+  "version": 1,
+  "pack": "letters_remaining",
+  "kind": "letter",
+  "items": [
+    {
+      "id": "p",
+      "speech": {
+        "es": "pe",
+        "en": "pee"
+      },
+      "words": {
+        "es": {
+          "emoji": "🐶",
+          "word": "perro",
+          "speech": "perro"
+        },
+        "en": {
+          "emoji": "🐕",
+          "word": "puppy",
+          "speech": "puppy"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "P",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.15
+                    ],
+                    [
+                      0.25,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.15
+                    ],
+                    [
+                      0.65,
+                      0.15
+                    ],
+                    [
+                      0.78,
+                      0.25
+                    ],
+                    [
+                      0.65,
+                      0.48
+                    ],
+                    [
+                      0.25,
+                      0.48
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "p",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.38
+                    ],
+                    [
+                      0.3,
+                      0.88
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.4
+                    ],
+                    [
+                      0.58,
+                      0.4
+                    ],
+                    [
+                      0.72,
+                      0.52
+                    ],
+                    [
+                      0.58,
+                      0.7
+                    ],
+                    [
+                      0.3,
+                      0.7
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q",
+      "speech": {
+        "es": "cu",
+        "en": "cue"
+      },
+      "words": {
+        "es": {
+          "emoji": "🧀",
+          "word": "queso",
+          "speech": "queso"
+        },
+        "en": {
+          "emoji": "👑",
+          "word": "queen",
+          "speech": "queen"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "Q",
+          "strokes": [
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.25
+                    ],
+                    [
+                      0.38,
+                      0.15
+                    ],
+                    [
+                      0.65,
+                      0.15
+                    ],
+                    [
+                      0.78,
+                      0.28
+                    ],
+                    [
+                      0.65,
+                      0.48
+                    ],
+                    [
+                      0.38,
+                      0.48
+                    ],
+                    [
+                      0.25,
+                      0.38
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.68,
+                      0.42
+                    ],
+                    [
+                      0.78,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "q",
+          "strokes": [
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.48
+                    ],
+                    [
+                      0.4,
+                      0.38
+                    ],
+                    [
+                      0.62,
+                      0.38
+                    ],
+                    [
+                      0.72,
+                      0.5
+                    ],
+                    [
+                      0.62,
+                      0.68
+                    ],
+                    [
+                      0.4,
+                      0.68
+                    ],
+                    [
+                      0.3,
+                      0.58
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.68,
+                      0.6
+                    ],
+                    [
+                      0.78,
+                      0.9
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "r",
+      "speech": {
+        "es": "erre",
+        "en": "ar"
+      },
+      "words": {
+        "es": {
+          "emoji": "🐸",
+          "word": "rana",
+          "speech": "rana"
+        },
+        "en": {
+          "emoji": "🐇",
+          "word": "rabbit",
+          "speech": "rabbit"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "R",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.15
+                    ],
+                    [
+                      0.25,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.15
+                    ],
+                    [
+                      0.6,
+                      0.15
+                    ],
+                    [
+                      0.75,
+                      0.28
+                    ],
+                    [
+                      0.6,
+                      0.45
+                    ],
+                    [
+                      0.25,
+                      0.45
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.48,
+                      0.45
+                    ],
+                    [
+                      0.78,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "r",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.4
+                    ],
+                    [
+                      0.3,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.48
+                    ],
+                    [
+                      0.45,
+                      0.38
+                    ],
+                    [
+                      0.62,
+                      0.38
+                    ],
+                    [
+                      0.72,
+                      0.48
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s",
+      "speech": {
+        "es": "ese",
+        "en": "ess"
+      },
+      "words": {
+        "es": {
+          "emoji": "☀️",
+          "word": "sol",
+          "speech": "sol"
+        },
+        "en": {
+          "emoji": "🌞",
+          "word": "sun",
+          "speech": "sun"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "S",
+          "strokes": [
+            {
+              "direction": "left",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.75,
+                      0.2
+                    ],
+                    [
+                      0.6,
+                      0.14
+                    ],
+                    [
+                      0.4,
+                      0.14
+                    ],
+                    [
+                      0.25,
+                      0.28
+                    ],
+                    [
+                      0.42,
+                      0.43
+                    ],
+                    [
+                      0.62,
+                      0.5
+                    ],
+                    [
+                      0.75,
+                      0.65
+                    ],
+                    [
+                      0.58,
+                      0.82
+                    ],
+                    [
+                      0.35,
+                      0.82
+                    ],
+                    [
+                      0.22,
+                      0.75
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "s",
+          "strokes": [
+            {
+              "direction": "left",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.7,
+                      0.42
+                    ],
+                    [
+                      0.58,
+                      0.36
+                    ],
+                    [
+                      0.42,
+                      0.36
+                    ],
+                    [
+                      0.3,
+                      0.48
+                    ],
+                    [
+                      0.45,
+                      0.57
+                    ],
+                    [
+                      0.62,
+                      0.62
+                    ],
+                    [
+                      0.7,
+                      0.74
+                    ],
+                    [
+                      0.58,
+                      0.84
+                    ],
+                    [
+                      0.4,
+                      0.84
+                    ],
+                    [
+                      0.3,
+                      0.78
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t",
+      "speech": {
+        "es": "te",
+        "en": "tee"
+      },
+      "words": {
+        "es": {
+          "emoji": "☕",
+          "word": "taza",
+          "speech": "taza"
+        },
+        "en": {
+          "emoji": "🪑",
+          "word": "table",
+          "speech": "table"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "T",
+          "strokes": [
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.18,
+                      0.28
+                    ],
+                    [
+                      0.8,
+                      0.28
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.15
+                    ],
+                    [
+                      0.5,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "t",
+          "strokes": [
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.22,
+                      0.45
+                    ],
+                    [
+                      0.75,
+                      0.45
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.48,
+                      0.3
+                    ],
+                    [
+                      0.48,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "v",
+      "speech": {
+        "es": "uve",
+        "en": "vee"
+      },
+      "words": {
+        "es": {
+          "emoji": "🐄",
+          "word": "vaca",
+          "speech": "vaca"
+        },
+        "en": {
+          "emoji": "🚐",
+          "word": "van",
+          "speech": "van"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "V",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.2,
+                      0.15
+                    ],
+                    [
+                      0.5,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.85
+                    ],
+                    [
+                      0.8,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "v",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.38
+                    ],
+                    [
+                      0.5,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.82
+                    ],
+                    [
+                      0.75,
+                      0.38
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "w",
+      "speech": {
+        "es": "doble u",
+        "en": "double u"
+      },
+      "words": {
+        "es": {
+          "emoji": "🧇",
+          "word": "waffle",
+          "speech": "waffle"
+        },
+        "en": {
+          "emoji": "💧",
+          "word": "water",
+          "speech": "water"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "W",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.15,
+                      0.15
+                    ],
+                    [
+                      0.32,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.32,
+                      0.82
+                    ],
+                    [
+                      0.5,
+                      0.48
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.48
+                    ],
+                    [
+                      0.68,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.68,
+                      0.82
+                    ],
+                    [
+                      0.85,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "w",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.18,
+                      0.38
+                    ],
+                    [
+                      0.32,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.32,
+                      0.82
+                    ],
+                    [
+                      0.5,
+                      0.58
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.58
+                    ],
+                    [
+                      0.68,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.68,
+                      0.82
+                    ],
+                    [
+                      0.82,
+                      0.38
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "x",
+      "speech": {
+        "es": "equis",
+        "en": "ex"
+      },
+      "words": {
+        "es": {
+          "emoji": "🎼",
+          "word": "xilófono",
+          "speech": "xilófono"
+        },
+        "en": {
+          "emoji": "🎵",
+          "word": "xylophone",
+          "speech": "xylophone"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "X",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.22,
+                      0.15
+                    ],
+                    [
+                      0.78,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.22,
+                      0.85
+                    ],
+                    [
+                      0.78,
+                      0.15
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "x",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.38
+                    ],
+                    [
+                      0.75,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.82
+                    ],
+                    [
+                      0.75,
+                      0.38
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "y",
+      "speech": {
+        "es": "i griega",
+        "en": "why"
+      },
+      "words": {
+        "es": {
+          "emoji": "🪀",
+          "word": "yoyo",
+          "speech": "yoyo"
+        },
+        "en": {
+          "emoji": "💛",
+          "word": "yellow",
+          "speech": "yellow"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "Y",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.2,
+                      0.15
+                    ],
+                    [
+                      0.5,
+                      0.48
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_left",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.8,
+                      0.15
+                    ],
+                    [
+                      0.5,
+                      0.48
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.48
+                    ],
+                    [
+                      0.5,
+                      0.88
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "y",
+          "strokes": [
+            {
+              "direction": "down_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.22,
+                      0.38
+                    ],
+                    [
+                      0.5,
+                      0.65
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_left",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.78,
+                      0.38
+                    ],
+                    [
+                      0.5,
+                      0.65
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.5,
+                      0.65
+                    ],
+                    [
+                      0.5,
+                      0.9
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "z",
+      "speech": {
+        "es": "zeta",
+        "en": "zee"
+      },
+      "words": {
+        "es": {
+          "emoji": "👞",
+          "word": "zapato",
+          "speech": "zapato"
+        },
+        "en": {
+          "emoji": "🦓",
+          "word": "zebra",
+          "speech": "zebra"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "Z",
+          "strokes": [
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.2,
+                      0.18
+                    ],
+                    [
+                      0.8,
+                      0.18
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_left",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.8,
+                      0.18
+                    ],
+                    [
+                      0.2,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.2,
+                      0.82
+                    ],
+                    [
+                      0.8,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "z",
+          "strokes": [
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.4
+                    ],
+                    [
+                      0.75,
+                      0.4
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "down_left",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.75,
+                      0.4
+                    ],
+                    [
+                      0.25,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.82
+                    ],
+                    [
+                      0.75,
+                      0.82
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "enye",
+      "speech": {
+        "es": "eñe",
+        "en": ""
+      },
+      "words": {
+        "es": {
+          "emoji": "🪶",
+          "word": "ñandú",
+          "speech": "ñandú"
+        }
+      },
+      "forms": {
+        "upper": {
+          "glyph": "Ñ",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.35
+                    ],
+                    [
+                      0.25,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.25,
+                      0.48
+                    ],
+                    [
+                      0.4,
+                      0.35
+                    ],
+                    [
+                      0.62,
+                      0.35
+                    ],
+                    [
+                      0.75,
+                      0.48
+                    ],
+                    [
+                      0.75,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.18
+                    ],
+                    [
+                      0.42,
+                      0.1
+                    ],
+                    [
+                      0.58,
+                      0.1
+                    ],
+                    [
+                      0.7,
+                      0.18
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "lower": {
+          "glyph": "ñ",
+          "strokes": [
+            {
+              "direction": "down",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.48
+                    ],
+                    [
+                      0.3,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "up_right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.3,
+                      0.58
+                    ],
+                    [
+                      0.42,
+                      0.45
+                    ],
+                    [
+                      0.6,
+                      0.45
+                    ],
+                    [
+                      0.72,
+                      0.58
+                    ],
+                    [
+                      0.72,
+                      0.85
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "direction": "right",
+              "segments": [
+                {
+                  "type": "line",
+                  "points": [
+                    [
+                      0.34,
+                      0.32
+                    ],
+                    [
+                      0.45,
+                      0.25
+                    ],
+                    [
+                      0.58,
+                      0.25
+                    ],
+                    [
+                      0.68,
+                      0.32
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
