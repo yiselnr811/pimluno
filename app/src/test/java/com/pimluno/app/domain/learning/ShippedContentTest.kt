@@ -1,6 +1,7 @@
 package com.pimluno.app.domain.learning
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -44,14 +45,38 @@ class ShippedContentTest {
         }
     }
 
-    @Test fun everyItem_hasPronunciationAndAssociationsInBothLanguages() {
+    @Test fun everyItem_hasPronunciationAndAssociationsInSupportedLanguages() {
         for (item in ShippedContent.library().items) {
             assertTrue("${item.key} es", item.speech.es.isNotBlank())
-            assertTrue("${item.key} en", item.speech.en.isNotBlank())
             if (item.kind == ItemKind.LETTER) {
                 assertNotNull("${item.key} words es", item.words["es"])
-                assertNotNull("${item.key} words en", item.words["en"])
+                if (item.key.startsWith("letter_enye_")) {
+                    assertTrue("${item.key} no debe tener pronunciacion inglesa", item.speech.en.isBlank())
+                    assertEquals(null, item.words["en"])
+                } else {
+                    assertTrue("${item.key} en", item.speech.en.isNotBlank())
+                    assertNotNull("${item.key} words en", item.words["en"])
+                }
+            } else {
+                assertTrue("${item.key} en", item.speech.en.isNotBlank())
             }
+        }
+    }
+
+    @Test fun spanishAlphabet_hasAllTwentySevenLettersInBothCases() {
+        val lib = ShippedContent.library()
+        for (letter in "abcdefghijklmnñopqrstuvwxyz") {
+            val id = if (letter == 'ñ') "enye" else letter.toString()
+            assertNotNull("falta ${letter.uppercaseChar()}", lib.find("letter_${id}_upper"))
+            assertNotNull("falta $letter", lib.find("letter_${id}_lower"))
+        }
+    }
+
+    @Test fun englishAlphabet_hasAllTwentySixLettersInBothCases() {
+        val lib = ShippedContent.library()
+        for (letter in "abcdefghijklmnopqrstuvwxyz") {
+            assertNotNull("falta ${letter.uppercaseChar()}", lib.find("letter_${letter}_upper"))
+            assertNotNull("falta $letter", lib.find("letter_${letter}_lower"))
         }
     }
 

@@ -41,6 +41,7 @@ import com.pimluno.app.domain.learning.ContentLibrary
 import com.pimluno.app.domain.learning.GlyphForm
 import com.pimluno.app.domain.learning.ItemKind
 import com.pimluno.app.domain.learning.LearningItem
+import com.pimluno.app.core.audio.currentLanguage
 import com.pimluno.app.domain.learning.PromptKind
 import com.pimluno.app.domain.strokes.Difficulty
 import com.pimluno.app.domain.strokes.ExerciseProgress
@@ -59,7 +60,7 @@ fun LearnMenuScreen(
     onPlay: (PromptKind, GlyphForm) -> Unit,
 ) {
     var form by remember { mutableStateOf(if (kind == ItemKind.LETTER) GlyphForm.UPPER else GlyphForm.DIGIT) }
-    val list = library.byKind(kind, form)
+    val list = library.byKind(kind, form, currentLanguage())
 
     Column(
         Modifier

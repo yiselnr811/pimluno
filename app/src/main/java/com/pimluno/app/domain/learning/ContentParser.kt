@@ -82,13 +82,16 @@ object ContentParser {
     }
 
     private fun parseItem(pack: String, kind: ItemKind, id: String, o: JSONObject): List<LearningItem> {
-        val speech = localized(o.getJSONObject("speech"), "speech de '$id'")
+        val spanishOnly = kind == ItemKind.LETTER && id == "enye"
+        val speech = localized(o.getJSONObject("speech"), "speech de '$id'", allowEnglishBlank = spanishOnly)
         val words = parseWords(o.optJSONObject("words"), id)
 
         var value: Int? = null
         var countObject: CountObject? = null
         if (kind == ItemKind.LETTER) {
-            if (words["es"] == null || words["en"] == null) fail("'$id': las letras necesitan words en es y en")
+            if (words["es"] == null || (!spanishOnly && words["en"] == null)) {
+                fail("'$id': faltan palabras para el idioma requerido")
+            }
         } else {
             val v = o.getInt("value")
             if (v < 0 || v > 99) fail("'$id': value fuera de rango")
@@ -178,10 +181,16 @@ object ContentParser {
         else -> fail("$where: tipo de segmento desconocido '$type'")
     }
 
-    private fun localized(o: JSONObject, what: String): LocalizedText {
+    private fun localized(
+        o: JSONObject,
+        what: String,
+        allowEnglishBlank: Boolean = false,
+    ): LocalizedText {
         val es = o.getString("es")
-        val en = o.getString("en")
-        if (es.isBlank() || en.isBlank()) fail("$what: texto vacio")
+        val en = o.optString("en", "")
+        if (es.isBlank() || (!allowEnglishBlank && en.isBlank())) {
+            fail("$what: texto vacio")
+        }
         return LocalizedText(es, en)
     }
 
