@@ -82,16 +82,20 @@ object ContentParser {
     }
 
     private fun parseItem(pack: String, kind: ItemKind, id: String, o: JSONObject): List<LearningItem> {
-        val spanishOnly = kind == ItemKind.LETTER && id == "enye"
-        val speech = localized(o.getJSONObject("speech"), "speech de '$id'", allowEnglishBlank = spanishOnly)
+        val speech = localized(o.getJSONObject("speech"), "speech de '$id'")
         val words = parseWords(o.optJSONObject("words"), id)
+        val declared = o.optJSONArray("languages")
+        val languages = if (declared == null) {
+            setOf("es", "en")
+        } else {
+            (0 until declared.length()).map { declared.getString(it) }.toSet()
+        }
+        if (languages.isEmpty() || !setOf("es", "en").containsAll(languages)) fail("'$id': languages invalido")
 
         var value: Int? = null
         var countObject: CountObject? = null
         if (kind == ItemKind.LETTER) {
-            if (words["es"] == null || (!spanishOnly && words["en"] == null)) {
-                fail("'$id': faltan palabras para el idioma requerido")
-            }
+            if (languages.any { words[it] == null }) fail("'$id': faltan words para sus idiomas")
         } else {
             val v = o.getInt("value")
             if (v < 0 || v > 99) fail("'$id': value fuera de rango")
@@ -121,7 +125,7 @@ object ContentParser {
             }
             val key = if (kind == ItemKind.LETTER) "letter_${id}_$name" else "num_$id"
             val strokes = parseStrokes(key, f.getJSONArray("strokes"))
-            items += LearningItem(key, pack, kind, form, glyph, strokes, speech, words, value, countObject)
+            items += LearningItem(key, pack, kind, form, glyph, strokes, speech, words, value, countObject, languages)
         }
         if (items.isEmpty()) fail("'$id': sin formas")
         return items
@@ -181,16 +185,10 @@ object ContentParser {
         else -> fail("$where: tipo de segmento desconocido '$type'")
     }
 
-    private fun localized(
-        o: JSONObject,
-        what: String,
-        allowEnglishBlank: Boolean = false,
-    ): LocalizedText {
+    private fun localized(o: JSONObject, what: String): LocalizedText {
         val es = o.getString("es")
-        val en = o.optString("en", "")
-        if (es.isBlank() || (!allowEnglishBlank && en.isBlank())) {
-            fail("$what: texto vacio")
-        }
+        val en = o.getString("en")
+        if (es.isBlank() || en.isBlank()) fail("$what: texto vacio")
         return LocalizedText(es, en)
     }
 

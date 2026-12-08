@@ -19,8 +19,12 @@ import com.pimluno.app.core.audio.SoundPlayer
 import com.pimluno.app.core.audio.SpeechPlayer
 import com.pimluno.app.core.audio.rememberSound
 import com.pimluno.app.core.audio.rememberSpeech
-import com.pimluno.app.core.audio.currentLanguage
 import com.pimluno.app.data.content.ContentLoader
+import com.pimluno.app.domain.learning.Concepts
+import com.pimluno.app.feature.learning.ConceptGameScreen
+import com.pimluno.app.core.audio.currentLanguage
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import com.pimluno.app.data.prefs.PreferencesRepository
 import com.pimluno.app.domain.learning.ContentLibrary
 import com.pimluno.app.domain.learning.GlyphForm
@@ -66,15 +70,16 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
     val repo = remember { PreferencesRepository(appContext) }
     val scope = rememberCoroutineScope()
     val speech = rememberSpeech()
-    val activeLanguage = currentLanguage()
     val sound = rememberSound()
     val rewardsOrNull: RewardState? by repo.rewardState.collectAsState(initial = null)
     val rewards = rewardsOrNull ?: RewardState()
     sound.enabled = rewards.soundOn
     // El contenido JSON se carga una sola vez, fuera del hilo principal.
-    val library by produceState<ContentLibrary?>(initialValue = null) {
+    val fullLibrary by produceState<ContentLibrary?>(initialValue = null) {
         value = withContext(Dispatchers.IO) { ContentLoader.load(appContext) }
     }
+    val language = rememberUpdatedState(currentLanguage())
+    val library by remember { derivedStateOf { fullLibrary?.forLanguage(language.value) } }
 
     // Duracion ORIENTATIVA de uso: suma el tiempo en primer plano por dia (solo minutos, 14 dias).
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -121,8 +126,17 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                 },
             )
         }
-        composable(Routes.ACTIVITY) {
-            ComingSoonScreen(onBack = { nav.popBackStack() })
+        composable(Routes.ACTIVITY) { entry ->
+            val pool = when (entry.arguments?.getString("id")) {
+                "colors" -> Concepts.colors
+                "shapes" -> Concepts.shapes
+                else -> null
+            }
+            if (pool == null) {
+                ComingSoonScreen(onBack = { nav.popBackStack() })
+            } else {
+                ConceptGameScreen(pool, speech, onBack = { nav.popBackStack() })
+            }
         }
 
         // ---- Fase 2: motor de trazos (con recompensas) ----
@@ -184,7 +198,7 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                 lib == null -> LoadingScreen()
                 item == null -> ComingSoonScreen(onBack = { nav.popBackStack() })
                 else -> {
-                    val nextItem = lib.next(item, activeLanguage)
+                    val nextItem = lib.next(item)
                     val goNext: () -> Unit = {
                         if (nextItem != null) {
                             nav.navigate(Routes.learnItem(nextItem.key)) {
@@ -214,7 +228,7 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
             } else {
                 val kind = if (form == GlyphForm.DIGIT) ItemKind.NUMBER else ItemKind.LETTER
                 FindGameScreen(
-                    pool = lib.byKind(kind, form, activeLanguage),
+                    pool = lib.byKind(kind, form),
                     prompt = prompt,
                     speech = speech,
                     onBack = { nav.popBackStack() },
@@ -259,10 +273,10 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
             )
         }
         composable(Routes.CATERPILLAR) {
-            GameRoute(GameId.CATERPILLAR, library, rewardsOrNull, repo, speech, sound, activeLanguage) { nav.popBackStack() }
+            GameRoute(GameId.CATERPILLAR, library, rewardsOrNull, repo, speech, sound) { nav.popBackStack() }
         }
         composable(Routes.ROCKET) {
-            GameRoute(GameId.ROCKET, library, rewardsOrNull, repo, speech, sound, activeLanguage) { nav.popBackStack() }
+            GameRoute(GameId.ROCKET, library, rewardsOrNull, repo, speech, sound) { nav.popBackStack() }
         }
 
         // ---- Fase 5: panel parental (siempre detras de la puerta) ----
@@ -308,7 +322,6 @@ private fun GameRoute(
     repo: PreferencesRepository,
     speech: SpeechPlayer,
     sound: SoundPlayer,
-    language: String,
     onBack: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -320,7 +333,6 @@ private fun GameRoute(
             JourneyScreen(
                 game = game,
                 library = library,
-                language = language,
                 speech = speech,
                 sound = sound,
                 onJourneyDone = { scope.launch { celebrate(repo.applyJourneyReward(game), true) } },

@@ -1,7 +1,6 @@
 package com.pimluno.app.domain.learning
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -45,38 +44,23 @@ class ShippedContentTest {
         }
     }
 
-    @Test fun everyItem_hasPronunciationAndAssociationsInSupportedLanguages() {
+    @Test fun everyItem_hasPronunciationAndAssociationsInBothLanguages() {
         for (item in ShippedContent.library().items) {
             assertTrue("${item.key} es", item.speech.es.isNotBlank())
+            assertTrue("${item.key} en", item.speech.en.isNotBlank())
             if (item.kind == ItemKind.LETTER) {
-                assertNotNull("${item.key} words es", item.words["es"])
-                if (item.key.startsWith("letter_enye_")) {
-                    assertTrue("${item.key} no debe tener pronunciacion inglesa", item.speech.en.isBlank())
-                    assertEquals(null, item.words["en"])
-                } else {
-                    assertTrue("${item.key} en", item.speech.en.isNotBlank())
-                    assertNotNull("${item.key} words en", item.words["en"])
-                }
-            } else {
-                assertTrue("${item.key} en", item.speech.en.isNotBlank())
+                item.languages.forEach { assertNotNull("${item.key} words $it", item.words[it]) }
             }
         }
     }
 
-    @Test fun spanishAlphabet_hasAllTwentySevenLettersInBothCases() {
+    @Test fun alphabets_areCompleteAndSeparatedByLanguage() {
         val lib = ShippedContent.library()
-        for (letter in "abcdefghijklmnñopqrstuvwxyz") {
-            val id = if (letter == 'ñ') "enye" else letter.toString()
-            assertNotNull("falta ${letter.uppercaseChar()}", lib.find("letter_${id}_upper"))
-            assertNotNull("falta $letter", lib.find("letter_${id}_lower"))
-        }
-    }
-
-    @Test fun englishAlphabet_hasAllTwentySixLettersInBothCases() {
-        val lib = ShippedContent.library()
-        for (letter in "abcdefghijklmnopqrstuvwxyz") {
-            assertNotNull("falta ${letter.uppercaseChar()}", lib.find("letter_${letter}_upper"))
-            assertNotNull("falta $letter", lib.find("letter_${letter}_lower"))
+        for ((lang, alphabet) in listOf("es" to "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "en" to "ABCDEFGHIJKLMNOPQRSTUVWXYZ")) {
+            val l = lib.forLanguage(lang)
+            assertEquals(alphabet, l.byKind(ItemKind.LETTER, GlyphForm.UPPER).joinToString("") { it.glyph })
+            assertEquals(alphabet.lowercase(), l.byKind(ItemKind.LETTER, GlyphForm.LOWER).joinToString("") { it.glyph })
+            assertEquals(10, l.byKind(ItemKind.NUMBER).size)
         }
     }
 
@@ -84,15 +68,9 @@ class ShippedContentTest {
         val lib = ShippedContent.library()
         val a = lib.find("letter_a_upper")!!
         assertEquals("letter_b_upper", lib.next(a)!!.key)
-        val n = lib.find("letter_n_upper")!!
-        assertEquals("letter_enye_upper", lib.next(n)!!.key)
-
-        val enye = lib.find("letter_enye_upper")!!
-        assertEquals("letter_o_upper", lib.next(enye)!!.key)
-
         val u = lib.find("letter_u_upper")!!
         assertEquals("letter_v_upper", lib.next(u)!!.key)
-
+        assertEquals(null, lib.next(lib.find("letter_z_upper")!!)) // no salta a minusculas
         assertEquals("num_1", lib.next(lib.number(0)!!)!!.key)
     }
 }

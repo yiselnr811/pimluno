@@ -6,10 +6,8 @@ enum class ItemKind { LETTER, NUMBER }
 
 enum class GlyphForm { UPPER, LOWER, DIGIT }
 
-data class LocalizedText(val es: String, val en: String = "") {
+data class LocalizedText(val es: String, val en: String) {
     fun get(lang: String): String = if (lang == "es") es else en
-    fun supports(lang: String): Boolean =
-        if (lang == "es") es.isNotBlank() else en.isNotBlank()
 }
 
 /** Objeto que se asocia a una letra en un idioma (p. ej. "A" -> avion / apple). */
@@ -35,12 +33,8 @@ data class LearningItem(
     val words: Map<String, WordCard>,
     val value: Int?,
     val countObject: CountObject?,
+    val languages: Set<String> = setOf("es", "en"),
 ) {
-    fun supportsLanguage(lang: String): Boolean {
-        if (!speech.supports(lang)) return false
-        return kind != ItemKind.LETTER || words[lang]?.speech?.isNotBlank() == true
-    }
-
     val paths: List<GuidePath>
         get() = strokes.map { it.path }
 }
