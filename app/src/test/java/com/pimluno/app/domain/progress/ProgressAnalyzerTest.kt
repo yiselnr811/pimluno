@@ -25,8 +25,8 @@ class ProgressAnalyzerTest {
         assertTrue(r.items.all { it.status == Mastery.NOT_STARTED })
         assertTrue(r.skills.values.all { it == 0 })
         assertTrue(r.needsPractice.isEmpty())
-        assertEquals(16, r.groups.getValue(ProgressGroup.LETTERS_UPPER).total)
-        assertEquals(16, r.groups.getValue(ProgressGroup.LETTERS_LOWER).total)
+        assertEquals(27, r.groups.getValue(ProgressGroup.LETTERS_UPPER).total)
+        assertEquals(27, r.groups.getValue(ProgressGroup.LETTERS_LOWER).total)
         assertEquals(10, r.groups.getValue(ProgressGroup.NUMBERS).total)
     }
 
