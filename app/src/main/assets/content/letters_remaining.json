@@ -1311,7 +1311,7 @@
       "id": "enye",
       "speech": {
         "es": "eñe",
-        "en": ""
+        "en": "Spanish letter eñe; not used in the English alphabet."
       },
       "words": {
         "es": {
@@ -1479,7 +1479,10 @@
             }
           ]
         }
-      }
+      },
+      "languages": [
+        "es"
+      ]
     }
   ]
 }
