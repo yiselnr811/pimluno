@@ -50,7 +50,7 @@ class GamePlanner(
     }
 
     private fun letterPool(): List<LearningItem> =
-        lib.byKind(ItemKind.LETTER, if (random.nextBoolean()) GlyphForm.UPPER else GlyphForm.LOWER, language)
+        lib.byKind(ItemKind.LETTER, if (random.nextBoolean()) GlyphForm.UPPER else GlyphForm.LOWER)
 
     private fun digits(): List<LearningItem> = lib.byKind(ItemKind.NUMBER, GlyphForm.DIGIT)
 
@@ -83,8 +83,8 @@ class GamePlanner(
 
     private fun caseMatch(): GameRound? {
         val fromUpper = random.nextBoolean()
-        val sources = lib.byKind(ItemKind.LETTER, if (fromUpper) GlyphForm.UPPER else GlyphForm.LOWER, language)
-        val counterparts = lib.byKind(ItemKind.LETTER, if (fromUpper) GlyphForm.LOWER else GlyphForm.UPPER, language)
+        val sources = lib.byKind(ItemKind.LETTER, if (fromUpper) GlyphForm.UPPER else GlyphForm.LOWER)
+        val counterparts = lib.byKind(ItemKind.LETTER, if (fromUpper) GlyphForm.LOWER else GlyphForm.UPPER)
         if (sources.isEmpty() || counterparts.size < 3) return null
         val target = sources[random.nextInt(sources.size)]
         val answer = counterparts.firstOrNull { baseId(it) == baseId(target) } ?: return null
