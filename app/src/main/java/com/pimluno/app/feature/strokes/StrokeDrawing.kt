@@ -37,13 +37,14 @@ fun Modifier.touchStrokes(
         onDown(Pt(down.position.x / side, down.position.y / side))
         do {
             val event = awaitPointerEvent()
+            // Solo cuenta el primer dedo: apoyar la palma u otro dedo no altera el trazo.
             for (change in event.changes) {
-                if (!change.pressed) continue
+                if (change.id != down.id || !change.pressed) continue
                 for (h in change.historical) onMove(Pt(h.position.x / side, h.position.y / side))
                 onMove(Pt(change.position.x / side, change.position.y / side))
                 change.consume()
             }
-        } while (event.changes.any { it.pressed })
+        } while (event.changes.any { it.id == down.id && it.pressed })
         onUp()
     }
 }
