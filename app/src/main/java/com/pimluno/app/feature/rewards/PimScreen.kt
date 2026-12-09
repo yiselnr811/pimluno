@@ -1,5 +1,14 @@
 package com.pimluno.app.feature.rewards
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.pimluno.app.domain.rewards.Ambience
+import com.pimluno.app.domain.rewards.Ambiences
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -57,6 +66,10 @@ fun PimScreen(
     onBack: () -> Unit,
     onAccessory: (String) -> Unit,
     onSound: (Boolean) -> Unit,
+    ambience: Ambience,
+    companion: Ambience,
+    onAmbience: (String) -> Unit,
+    onCompanion: (String) -> Unit,
 ) {
     val lang = currentLanguage()
     val hello = stringResource(R.string.pim_hello)
@@ -90,6 +103,8 @@ fun PimScreen(
             },
         )
 
+        Scene(ambience, companion)
+
         Text(
             "★ ${state.stars}",
             color = Sun,
@@ -97,6 +112,10 @@ fun PimScreen(
             fontWeight = FontWeight.ExtraBold,
         )
         Spacer(Modifier.height(8.dp))
+
+        // ---- Ambientes y mascotas: se abren junto con su mundo ----
+        WorldChoices(state.stars, ambience.worldId, { it.scene }, onAmbience)
+        WorldChoices(state.stars, companion.worldId, { it.companion }, onCompanion)
 
         // ---- Look de Pim ----
         val accessories = Worlds.accessories(state.stars)
@@ -166,4 +185,57 @@ private fun StarGrid(stars: Int) {
         }
     }
     if (stars > slots) Text("+${stars - slots} ★", color = Sun, fontSize = 20.sp)
+}
+
+@Composable
+private fun WorldChoices(stars: Int, selected: String, icon: (Ambience) -> String, onPick: (String) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (option in Ambiences.all) {
+            val open = Worlds.isUnlocked(option.worldId, stars)
+            val label = if (open) icon(option) else "🔒"
+            val name = stringResource(Worlds.all.first { it.id == option.worldId }.nameRes())
+            val described = Modifier.weight(1f).semantics { contentDescription = "$name $label" }
+            if (option.worldId == selected) {
+                Button(onClick = { onPick(option.worldId) }, modifier = described) { Text(label, fontSize = 24.sp) }
+            } else {
+                OutlinedButton(
+                    onClick = { onPick(option.worldId) },
+                    enabled = open,
+                    modifier = described,
+                ) { Text(label, fontSize = 24.sp) }
+            }
+        }
+    }
+}
+
+/** Escenario dibujado del mundo; la mascota flota si las animaciones estan activadas. */
+@Composable
+private fun Scene(ambience: Ambience, companion: Ambience) {
+    val context = LocalContext.current
+    val moving = remember { animationsEnabled(context) }
+    val float = remember { Animatable(0f) }
+    LaunchedEffect(moving) {
+        while (moving) {
+            float.animateTo(-10f, tween(1200))
+            float.animateTo(0f, tween(1200))
+        }
+    }
+    Box(Modifier.fillMaxWidth().height(140.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            val ground = when (ambience.worldId) {
+                "space" -> Color(0xFF9C91D9)
+                "ocean" -> Color(0xFF4FB3E8)
+                "forest" -> Color(0xFF5E9E6E)
+                else -> Color(0xFF9CCC65)
+            }
+            for (i in 0..4) {
+                drawCircle(ground, size.width * 0.18f, Offset(size.width * i / 4f, size.height + size.width * 0.08f))
+            }
+        }
+        Text(ambience.scene, fontSize = 40.sp, modifier = Modifier.align(Alignment.TopStart))
+        Text(companion.companion, fontSize = 64.sp, modifier = Modifier.offset(y = float.value.dp))
+    }
 }

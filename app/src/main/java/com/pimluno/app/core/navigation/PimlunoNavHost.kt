@@ -20,6 +20,14 @@ import com.pimluno.app.core.audio.SpeechPlayer
 import com.pimluno.app.core.audio.rememberSound
 import com.pimluno.app.core.audio.rememberSpeech
 import com.pimluno.app.data.content.ContentLoader
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import com.pimluno.app.domain.rewards.Ambiences
+import com.pimluno.app.domain.learning.Concepts
+import com.pimluno.app.feature.learning.ConceptGameScreen
+import com.pimluno.app.core.audio.currentLanguage
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import com.pimluno.app.data.prefs.PreferencesRepository
 import com.pimluno.app.domain.learning.ContentLibrary
 import com.pimluno.app.domain.learning.GlyphForm
@@ -70,9 +78,11 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
     val rewards = rewardsOrNull ?: RewardState()
     sound.enabled = rewards.soundOn
     // El contenido JSON se carga una sola vez, fuera del hilo principal.
-    val library by produceState<ContentLibrary?>(initialValue = null) {
+    val fullLibrary by produceState<ContentLibrary?>(initialValue = null) {
         value = withContext(Dispatchers.IO) { ContentLoader.load(appContext) }
     }
+    val language = rememberUpdatedState(currentLanguage())
+    val library by remember { derivedStateOf { fullLibrary?.forLanguage(language.value) } }
 
     // Duracion ORIENTATIVA de uso: suma el tiempo en primer plano por dia (solo minutos, 14 dias).
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -95,6 +105,16 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val savedAmbience by repo.ambience.collectAsState(initial = null)
+    val savedCompanion by repo.companion.collectAsState(initial = null)
+    val sky = Color(Ambiences.effective(savedAmbience, rewards.stars).sky)
+
+    // El ambiente elegido tine el fondo de todas las pantallas.
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme.copy(background = sky),
+        typography = MaterialTheme.typography,
+        shapes = MaterialTheme.shapes,
+    ) {
     NavHost(navController = nav, startDestination = Routes.HOME) {
         composable(Routes.HOME) {
             HomeScreen(
@@ -119,8 +139,24 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                 },
             )
         }
-        composable(Routes.ACTIVITY) {
-            ComingSoonScreen(onBack = { nav.popBackStack() })
+        composable(Routes.ACTIVITY) { entry ->
+            val pool = when (entry.arguments?.getString("id")) {
+                "colors" -> Concepts.colors
+                "shapes" -> Concepts.shapes
+                else -> null
+            }
+            if (pool == null) {
+                ComingSoonScreen(onBack = { nav.popBackStack() })
+            } else {
+                CelebrationHost(sound) { celebrate ->
+                    ConceptGameScreen(
+                        pool,
+                        speech,
+                        onBack = { nav.popBackStack() },
+                        onLearned = { id -> scope.launch { celebrate(repo.learnConcept(id), false) } },
+                    )
+                }
+            }
         }
 
         // ---- Fase 2: motor de trazos (con recompensas) ----
@@ -254,6 +290,10 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                 onBack = { nav.popBackStack() },
                 onAccessory = { id -> scope.launch { repo.setAccessory(id) } },
                 onSound = { on -> scope.launch { repo.setSound(on) } },
+                ambience = Ambiences.effective(savedAmbience, rewards.stars),
+                companion = Ambiences.effective(savedCompanion, rewards.stars),
+                onAmbience = { id -> scope.launch { repo.setAmbience(id) } },
+                onCompanion = { id -> scope.launch { repo.setCompanion(id) } },
             )
         }
         composable(Routes.CATERPILLAR) {
@@ -292,9 +332,11 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                     onLanguage = { code -> scope.launch { repo.setLanguage(code) } },
                     onPractice = { key -> nav.navigate(Routes.learnItem(key)) },
                     onReset = { resetScope -> scope.launch { repo.reset(resetScope) } },
+                    concepts = repo.concepts.collectAsState(initial = emptySet<String>()).value,
                 )
             }
         }
+    }
     }
 }
 
@@ -317,6 +359,7 @@ private fun GameRoute(
             JourneyScreen(
                 game = game,
                 library = library,
+                language = currentLanguage(),
                 speech = speech,
                 sound = sound,
                 onJourneyDone = { scope.launch { celebrate(repo.applyJourneyReward(game), true) } },

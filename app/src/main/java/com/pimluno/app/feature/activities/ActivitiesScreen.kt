@@ -1,5 +1,13 @@
 package com.pimluno.app.feature.activities
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalContext
+import com.pimluno.app.feature.rewards.animationsEnabled
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -49,18 +57,22 @@ fun ActivitiesScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             items(ActivityCatalog.all, key = { it.id }) { activity ->
+                // Entrada con rebote; respeta el ajuste de animaciones del telefono.
+                val context = LocalContext.current
+                val pop = remember { Animatable(if (animationsEnabled(context)) 0.6f else 1f) }
+                LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy)) }
                 Card(
                     onClick = { onOpen(activity.id) },
                     shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(activity.color)),
-                    modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+                    modifier = Modifier.fillMaxWidth().aspectRatio(1f).scale(pop.value),
                 ) {
                     Column(
                         Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Text(activity.glyph, fontSize = 44.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(activity.glyph, fontSize = 56.sp, color = Color.White, fontWeight = FontWeight.Bold)
                         Text(
                             stringResource(activity.titleRes),
                             style = MaterialTheme.typography.titleLarge,
