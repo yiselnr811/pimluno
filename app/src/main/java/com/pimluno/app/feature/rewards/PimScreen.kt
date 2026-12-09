@@ -1,5 +1,7 @@
 package com.pimluno.app.feature.rewards
 
+import com.pimluno.app.domain.rewards.Ambience
+import com.pimluno.app.domain.rewards.Ambiences
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -57,6 +59,10 @@ fun PimScreen(
     onBack: () -> Unit,
     onAccessory: (String) -> Unit,
     onSound: (Boolean) -> Unit,
+    ambience: Ambience,
+    companion: Ambience,
+    onAmbience: (String) -> Unit,
+    onCompanion: (String) -> Unit,
 ) {
     val lang = currentLanguage()
     val hello = stringResource(R.string.pim_hello)
@@ -90,6 +96,8 @@ fun PimScreen(
             },
         )
 
+        Text("${ambience.scene} ${companion.companion}", fontSize = 56.sp)
+
         Text(
             "★ ${state.stars}",
             color = Sun,
@@ -97,6 +105,10 @@ fun PimScreen(
             fontWeight = FontWeight.ExtraBold,
         )
         Spacer(Modifier.height(8.dp))
+
+        // ---- Ambientes y mascotas: se abren junto con su mundo ----
+        WorldChoices(state.stars, ambience.worldId, { it.scene }, onAmbience)
+        WorldChoices(state.stars, companion.worldId, { it.companion }, onCompanion)
 
         // ---- Look de Pim ----
         val accessories = Worlds.accessories(state.stars)
@@ -166,4 +178,26 @@ private fun StarGrid(stars: Int) {
         }
     }
     if (stars > slots) Text("+${stars - slots} ★", color = Sun, fontSize = 20.sp)
+}
+
+@Composable
+private fun WorldChoices(stars: Int, selected: String, icon: (Ambience) -> String, onPick: (String) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for (option in Ambiences.all) {
+            val open = Worlds.isUnlocked(option.worldId, stars)
+            val label = if (open) icon(option) else "🔒"
+            if (option.worldId == selected) {
+                Button(onClick = { onPick(option.worldId) }, modifier = Modifier.weight(1f)) { Text(label, fontSize = 24.sp) }
+            } else {
+                OutlinedButton(
+                    onClick = { onPick(option.worldId) },
+                    enabled = open,
+                    modifier = Modifier.weight(1f),
+                ) { Text(label, fontSize = 24.sp) }
+            }
+        }
+    }
 }

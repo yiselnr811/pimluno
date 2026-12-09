@@ -20,6 +20,9 @@ import com.pimluno.app.core.audio.SpeechPlayer
 import com.pimluno.app.core.audio.rememberSound
 import com.pimluno.app.core.audio.rememberSpeech
 import com.pimluno.app.data.content.ContentLoader
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import com.pimluno.app.domain.rewards.Ambiences
 import com.pimluno.app.domain.learning.Concepts
 import com.pimluno.app.feature.learning.ConceptGameScreen
 import com.pimluno.app.core.audio.currentLanguage
@@ -102,6 +105,16 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    val savedAmbience by repo.ambience.collectAsState(initial = null)
+    val savedCompanion by repo.companion.collectAsState(initial = null)
+    val sky = Color(Ambiences.effective(savedAmbience, rewards.stars).sky)
+
+    // El ambiente elegido tine el fondo de todas las pantallas.
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme.copy(background = sky),
+        typography = MaterialTheme.typography,
+        shapes = MaterialTheme.shapes,
+    ) {
     NavHost(navController = nav, startDestination = Routes.HOME) {
         composable(Routes.HOME) {
             HomeScreen(
@@ -270,6 +283,10 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                 onBack = { nav.popBackStack() },
                 onAccessory = { id -> scope.launch { repo.setAccessory(id) } },
                 onSound = { on -> scope.launch { repo.setSound(on) } },
+                ambience = Ambiences.effective(savedAmbience, rewards.stars),
+                companion = Ambiences.effective(savedCompanion, rewards.stars),
+                onAmbience = { id -> scope.launch { repo.setAmbience(id) } },
+                onCompanion = { id -> scope.launch { repo.setCompanion(id) } },
             )
         }
         composable(Routes.CATERPILLAR) {
@@ -312,6 +329,7 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
             }
         }
     }
+    }
 }
 
 @Composable
@@ -333,7 +351,6 @@ private fun GameRoute(
             JourneyScreen(
                 game = game,
                 library = library,
-                language = currentLanguage(),
                 speech = speech,
                 sound = sound,
                 onJourneyDone = { scope.launch { celebrate(repo.applyJourneyReward(game), true) } },

@@ -93,6 +93,20 @@ class PreferencesRepository(private val context: Context) {
         return outcome ?: RewardOutcome(0, emptyList(), RewardState())
     }
 
+    private val ambienceKey = stringPreferencesKey("ambience")
+    private val companionKey = stringPreferencesKey("companion")
+
+    val ambience = context.dataStore.data.map { it[ambienceKey] }
+    val companion = context.dataStore.data.map { it[companionKey] }
+
+    suspend fun setAmbience(worldId: String) {
+        context.dataStore.edit { it[ambienceKey] = worldId }
+    }
+
+    suspend fun setCompanion(worldId: String) {
+        context.dataStore.edit { it[companionKey] = worldId }
+    }
+
     suspend fun setAccessory(id: String) {
         context.dataStore.edit { prefs ->
             val s = RewardEngine.withAccessory(RewardCodec.decode(prefs[rewardKey]), id)

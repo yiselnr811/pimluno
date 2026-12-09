@@ -9,6 +9,8 @@
 - Colores y Formas ya son juegos (antes "Próximamente"): 6 colores y 6 formas, voz, reintento. No guardan progreso ni dan estrellas.
 - Nuevos: `Concepts.kt`, `ConceptGameScreen.kt`, `ConceptsTest.kt`.
 
+- Mundos: 4 ambientes (fondo) y 4 mascotas compañeras, elegibles en la pantalla de Pim y desbloqueados con estrellas. Archivos: `Ambience.kt`, `PreferencesRepository.kt`, `PimScreen.kt`, `AmbienceTest.kt`.
+
 ## Archivos
 - Nuevo: `assets/content/letters_enye_p_to_z.json`
 - Modificados: `manifest.json`, `Models.kt`, `ContentParser.kt`, `ContentLibrary.kt`, `PimlunoNavHost.kt`, `ShippedContentTest.kt`, `ProgressAnalyzerTest.kt`
