@@ -1,1 +1,9 @@
-{"packs":["letters_vowels.json","numbers.json","letters_consonants_1.json","letters_h_to_n.json","letters_enye_p_to_z.json"]}
+{
+  "packs": [
+    "letters_vowels.json",
+    "numbers.json",
+    "letters_consonants_1.json",
+    "letters_h_to_n.json",
+    "letters_remaining.json"
+  ]
+}
