@@ -35,6 +35,9 @@ object RewardEngine {
         return apply(counted, STARS_JOURNEY)
     }
 
+    /** Una estrella la primera vez que se acierta cada color o forma. */
+    fun onConcept(state: RewardState, firstTime: Boolean): RewardOutcome = apply(state, if (firstTime) 1 else 0)
+
     /** Solo se puede elegir un accesorio ya desbloqueado (o ninguno). */
     fun withAccessory(state: RewardState, id: String): RewardState =
         if (id.isEmpty() || id in Worlds.accessories(state.stars)) state.copy(accessory = id) else state

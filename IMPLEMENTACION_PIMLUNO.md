@@ -11,6 +11,10 @@
 
 - Mundos: 4 ambientes (fondo) y 4 mascotas compañeras, elegibles en la pantalla de Pim y desbloqueados con estrellas. Archivos: `Ambience.kt`, `PreferencesRepository.kt`, `PimScreen.kt`, `AmbienceTest.kt`.
 
+- Fase 6: Colores y Formas dan 1 estrella la primera vez y aparecen en el panel de padres (sustituye la nota anterior de que no guardaban progreso).
+- Fase 7: escenario dibujado por mundo y mascota que flota.
+- Fase 8 (parcial): descripciones accesibles en ambientes y mascotas. Faltan pruebas en dispositivos y revisión de voz y trazos.
+
 ## Archivos
 - Nuevo: `assets/content/letters_enye_p_to_z.json`
 - Modificados: `manifest.json`, `Models.kt`, `ContentParser.kt`, `ContentLibrary.kt`, `PimlunoNavHost.kt`, `ShippedContentTest.kt`, `ProgressAnalyzerTest.kt`

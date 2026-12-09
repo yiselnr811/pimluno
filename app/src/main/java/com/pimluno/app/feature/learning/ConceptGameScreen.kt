@@ -36,7 +36,7 @@ import kotlin.random.Random
 
 /** Colores y formas: escucha el nombre y toca la figura. Sin castigos. */
 @Composable
-fun ConceptGameScreen(pool: List<Concept>, speech: SpeechPlayer, onBack: () -> Unit) {
+fun ConceptGameScreen(pool: List<Concept>, speech: SpeechPlayer, onBack: () -> Unit, onLearned: (String) -> Unit) {
     val lang = currentLanguage()
     var round by remember(pool) { mutableStateOf(Concepts.round(pool, null, Random.Default)) }
     var picked by remember(round) { mutableStateOf<String?>(null) }
@@ -60,6 +60,7 @@ fun ConceptGameScreen(pool: List<Concept>, speech: SpeechPlayer, onBack: () -> U
             OutlinedButton(
                 onClick = {
                     picked = option.id
+                    if (option.id == round.target.id) onLearned(option.id)
                     speech.speak(option.name.get(lang), lang)
                 },
                 enabled = !solved,

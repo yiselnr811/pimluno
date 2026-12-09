@@ -10,6 +10,11 @@ class AmbienceTest {
         assertEquals("ocean", Ambiences.effective("ocean", 30).worldId)
     }
 
+    @Test fun concept_givesStarOnlyFirstTime() {
+        assertEquals(1, RewardEngine.onConcept(RewardState(), true).starsAwarded)
+        assertEquals(0, RewardEngine.onConcept(RewardState(), false).starsAwarded)
+    }
+
     @Test fun everyWorld_hasItsAmbience() {
         assertEquals(Worlds.all.map { it.id }, Ambiences.all.map { it.worldId })
     }

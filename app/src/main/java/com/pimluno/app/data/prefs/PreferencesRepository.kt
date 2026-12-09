@@ -107,6 +107,19 @@ class PreferencesRepository(private val context: Context) {
         context.dataStore.edit { it[companionKey] = worldId }
     }
 
+    private val conceptsKey = stringPreferencesKey("learned_concepts")
+
+    val concepts = context.dataStore.data.map { it[conceptsKey].orEmpty().split(',').filter(String::isNotEmpty).toSet() }
+
+    suspend fun learnConcept(id: String) {
+        context.dataStore.edit { prefs ->
+            val known = prefs[conceptsKey].orEmpty().split(',').filter(String::isNotEmpty).toSet()
+            val o = RewardEngine.onConcept(RewardCodec.decode(prefs[rewardKey]), id !in known)
+            prefs[rewardKey] = RewardCodec.encode(o.state)
+            prefs[conceptsKey] = (known + id).joinToString(",")
+        }
+    }
+
     suspend fun setAccessory(id: String) {
         context.dataStore.edit { prefs ->
             val s = RewardEngine.withAccessory(RewardCodec.decode(prefs[rewardKey]), id)
@@ -133,6 +146,7 @@ class PreferencesRepository(private val context: Context) {
     suspend fun reset(scope: ResetScope) {
         context.dataStore.edit { prefs ->
             if (DataArea.LEARNING in scope.clears) prefs.remove(strokeKey)
+            if (DataArea.LEARNING in scope.clears) prefs.remove(conceptsKey)
             if (DataArea.USAGE in scope.clears) prefs.remove(usageKey)
             if (DataArea.REWARDS in scope.clears) {
                 // se conserva solo la preferencia de sonido de la familia

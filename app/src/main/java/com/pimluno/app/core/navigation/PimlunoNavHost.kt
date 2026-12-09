@@ -148,7 +148,12 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
             if (pool == null) {
                 ComingSoonScreen(onBack = { nav.popBackStack() })
             } else {
-                ConceptGameScreen(pool, speech, onBack = { nav.popBackStack() })
+                ConceptGameScreen(
+                    pool,
+                    speech,
+                    onBack = { nav.popBackStack() },
+                    onLearned = { id -> scope.launch { repo.learnConcept(id) } },
+                )
             }
         }
 
@@ -325,6 +330,7 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                     onLanguage = { code -> scope.launch { repo.setLanguage(code) } },
                     onPractice = { key -> nav.navigate(Routes.learnItem(key)) },
                     onReset = { resetScope -> scope.launch { repo.reset(resetScope) } },
+                    concepts = repo.concepts.collectAsState(initial = emptySet<String>()).value,
                 )
             }
         }
