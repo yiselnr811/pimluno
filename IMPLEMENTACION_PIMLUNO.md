@@ -15,6 +15,8 @@
 - Fase 7: escenario dibujado por mundo y mascota que flota.
 - Fase 8 (parcial): descripciones accesibles en ambientes y mascotas. Faltan pruebas en dispositivos y revisión de voz y trazos.
 
+- Atractivo: iconos grandes con rebote en el menú; en Colores y Formas, consigna hablada, elogio y celebración (incluye mundos nuevos). Archivos: `ActivityCatalog.kt`, `ActivitiesScreen.kt`.
+
 ## Archivos
 - Nuevo: `assets/content/letters_enye_p_to_z.json`
 - Modificados: `manifest.json`, `Models.kt`, `ContentParser.kt`, `ContentLibrary.kt`, `PimlunoNavHost.kt`, `ShippedContentTest.kt`, `ProgressAnalyzerTest.kt`

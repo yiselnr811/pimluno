@@ -148,12 +148,14 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
             if (pool == null) {
                 ComingSoonScreen(onBack = { nav.popBackStack() })
             } else {
-                ConceptGameScreen(
-                    pool,
-                    speech,
-                    onBack = { nav.popBackStack() },
-                    onLearned = { id -> scope.launch { repo.learnConcept(id) } },
-                )
+                CelebrationHost(sound) { celebrate ->
+                    ConceptGameScreen(
+                        pool,
+                        speech,
+                        onBack = { nav.popBackStack() },
+                        onLearned = { id -> scope.launch { celebrate(repo.learnConcept(id), false) } },
+                    )
+                }
             }
         }
 

@@ -3,7 +3,7 @@
 ```bash
 pkg install -y unzip git
 termux-setup-storage
-rm -rf ~/pimluno_zip && unzip ~/storage/downloads/pimluno_v4.zip -d ~/pimluno_zip
+rm -rf ~/pimluno_zip && unzip ~/storage/downloads/pimluno_v5.zip -d ~/pimluno_zip
 cd ~/pimluno            # tu clon del repositorio
 git switch main && git pull
 git switch letras-completas 2>/dev/null || git switch -c letras-completas

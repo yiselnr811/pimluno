@@ -111,13 +111,16 @@ class PreferencesRepository(private val context: Context) {
 
     val concepts = context.dataStore.data.map { it[conceptsKey].orEmpty().split(',').filter(String::isNotEmpty).toSet() }
 
-    suspend fun learnConcept(id: String) {
+    suspend fun learnConcept(id: String): RewardOutcome {
+        var outcome = RewardOutcome(0, emptyList(), RewardState())
         context.dataStore.edit { prefs ->
             val known = prefs[conceptsKey].orEmpty().split(',').filter(String::isNotEmpty).toSet()
             val o = RewardEngine.onConcept(RewardCodec.decode(prefs[rewardKey]), id !in known)
             prefs[rewardKey] = RewardCodec.encode(o.state)
             prefs[conceptsKey] = (known + id).joinToString(",")
+            outcome = o
         }
+        return outcome
     }
 
     suspend fun setAccessory(id: String) {

@@ -1,5 +1,6 @@
 package com.pimluno.app.feature.learning
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,9 @@ fun ConceptGameScreen(pool: List<Concept>, speech: SpeechPlayer, onBack: () -> U
     val solved = picked == round.target.id
     val name = round.target.name.get(lang)
 
+    // Dice la consigna sola: no hace falta saber leer.
+    LaunchedEffect(round, lang) { speech.speak(name, lang) }
+
     Column(
         Modifier
             .fillMaxSize()
@@ -61,7 +65,8 @@ fun ConceptGameScreen(pool: List<Concept>, speech: SpeechPlayer, onBack: () -> U
                 onClick = {
                     picked = option.id
                     if (option.id == round.target.id) onLearned(option.id)
-                    speech.speak(option.name.get(lang), lang)
+                    val praise = if (option.id != round.target.id) "" else if (lang == "es") "¡Muy bien! " else "Well done! "
+                    speech.speak(praise + option.name.get(lang), lang)
                 },
                 enabled = !solved,
                 modifier = Modifier
