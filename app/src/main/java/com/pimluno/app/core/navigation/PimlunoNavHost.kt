@@ -359,6 +359,7 @@ private fun GameRoute(
             JourneyScreen(
                 game = game,
                 library = library,
+                language = currentLanguage(),
                 speech = speech,
                 sound = sound,
                 onJourneyDone = { scope.launch { celebrate(repo.applyJourneyReward(game), true) } },
