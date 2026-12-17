@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -76,10 +77,12 @@ fun PimScreen(
     companion: Ambience,
     onAmbience: (String) -> Unit,
     onCompanion: (String) -> Unit,
+    discoveries: Set<String>,
+    onDiscover: (String) -> Unit,
 ) {
     val lang = currentLanguage()
     val petGreeting = stringResource(petGreetingRes(companion.worldId))
-    var petMessage by remember(companion.worldId) { mutableStateOf(petGreeting) }
+    var petMessage by remember(petGreeting) { mutableStateOf(petGreeting) }
     val lift = remember { Animatable(0f) }
     var bounce by remember { mutableIntStateOf(0) }
     LaunchedEffect(bounce) {
@@ -119,6 +122,15 @@ fun PimScreen(
                         petMessage = petGreeting
                         speech.speak(petGreeting, lang)
                     },
+                )
+                WorldAdventure(
+                    worldId = ambience.worldId,
+                    discoveries = discoveries,
+                    onDiscover = { id ->
+                        onDiscover(id)
+                        sound.play(ToneSynth.TAP)
+                    },
+                    onSpeak = { phrase -> speech.speak(phrase, lang) },
                 )
                 Text("★ ${state.stars}", color = Sun, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold)
                 Text(stringResource(R.string.pim_stars_encouragement), color = CardInk, textAlign = TextAlign.Center)
@@ -211,6 +223,82 @@ fun PimScreen(
             Text(stringResource(R.string.pim_sound), style = MaterialTheme.typography.titleMedium)
             Switch(checked = state.soundOn, onCheckedChange = onSound)
         }
+    }
+}
+
+@Composable
+private fun WorldAdventure(
+    worldId: String,
+    discoveries: Set<String>,
+    onDiscover: (String) -> Unit,
+    onSpeak: (String) -> Unit,
+) {
+    val title = stringResource(R.string.adventure_title)
+    val instruction = stringResource(R.string.adventure_instruction)
+    val lesson = stringResource(
+        when (worldId) {
+            "garden" -> R.string.adventure_lesson_garden
+            "forest" -> R.string.adventure_lesson_forest
+            "space" -> R.string.adventure_lesson_space
+            else -> R.string.adventure_lesson_ocean
+        },
+    )
+    val items = when (worldId) {
+        "garden" -> listOf(
+            Triple("garden_flower", "🌼", R.string.adventure_garden_flower),
+            Triple("garden_bee", "🐝", R.string.adventure_garden_bee),
+            Triple("garden_butterfly", "🦋", R.string.adventure_garden_butterfly),
+        )
+        "forest" -> listOf(
+            Triple("forest_acorn", "🌰", R.string.adventure_forest_acorn),
+            Triple("forest_leaf", "🍃", R.string.adventure_forest_leaf),
+            Triple("forest_owl", "🦉", R.string.adventure_forest_owl),
+        )
+        "space" -> listOf(
+            Triple("space_star", "⭐", R.string.adventure_space_star),
+            Triple("space_planet", "🪐", R.string.adventure_space_planet),
+            Triple("space_comet", "☄️", R.string.adventure_space_comet),
+        )
+        else -> listOf(
+            Triple("ocean_shell", "🐚", R.string.adventure_ocean_shell),
+            Triple("ocean_fish", "🐠", R.string.adventure_ocean_fish),
+            Triple("ocean_turtle", "🐢", R.string.adventure_ocean_turtle),
+        )
+    }
+    Column(
+        Modifier.fillMaxWidth().padding(top = 10.dp)
+            .background(Color(0xFFFFF8E8), RoundedCornerShape(20.dp)).padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, color = CardInk)
+        Text(instruction, style = MaterialTheme.typography.bodySmall, color = CardInk, textAlign = TextAlign.Center)
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for ((id, emoji, labelRes) in items) {
+                val label = stringResource(labelRes)
+                val found = id in discoveries
+                Card(
+                    onClick = {
+                        onDiscover(id)
+                        onSpeak("$label. $lesson")
+                    },
+                    modifier = Modifier.weight(1f).height(92.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = if (found) Color(0xFFDDF7E9) else Color.White),
+                ) {
+                    Column(
+                        Modifier.fillMaxSize().padding(5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(emoji, fontSize = 28.sp)
+                        Text(label, style = MaterialTheme.typography.labelSmall, color = CardInk, textAlign = TextAlign.Center, maxLines = 1)
+                        Text(if (found) "✓" else "＋", color = if (found) Color(0xFF27845C) else CardInk, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+        Text(lesson, modifier = Modifier.padding(top = 7.dp), style = MaterialTheme.typography.bodyMedium, color = CardInk, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.adventure_found, items.count { it.first in discoveries }, items.size), style = MaterialTheme.typography.labelMedium, color = CardInk)
     }
 }
 
@@ -313,20 +401,37 @@ private fun Scene(
         ),
         label = "pet_bob",
     )
-    val y = if (moving) (bob * -5f + lift * -12f) else 0f
+    val y = if (moving && ambience.worldId == "garden") bob * -8f + lift * -14f else lift * -12f
+    val sway = if (moving && ambience.worldId == "forest") (bob - 0.5f) * 10f else 0f
+    val turn = if (moving && ambience.worldId == "space") (bob - 0.5f) * 18f else 0f
+    val pulse = if (moving && ambience.worldId == "ocean") 1f + bob * 0.055f else 1f
     val sky = Color(ambience.sky)
+    val ground = when (ambience.worldId) {
+        "garden" -> Color(0xFFDDF2C9)
+        "forest" -> Color(0xFFC7E6D2)
+        "space" -> Color(0xFF343B78)
+        else -> Color(0xFFB7E6F2)
+    }
     Box(
-        Modifier.fillMaxWidth().height(170.dp)
+        Modifier.fillMaxWidth().height(178.dp)
             .background(sky, RoundedCornerShape(26.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Text(ambience.scene, fontSize = 48.sp, modifier = Modifier.align(Alignment.TopStart).padding(12.dp))
-        Text("☀️", fontSize = 28.sp, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp))
+        Text(
+            when (ambience.worldId) { "garden" -> "🦋"; "forest" -> "🍃"; "space" -> "🪐"; else -> "🐚" },
+            fontSize = 28.sp, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+        )
+        Box(Modifier.fillMaxWidth().height(42.dp).align(Alignment.BottomCenter).background(ground.copy(alpha = 0.72f)))
         Text(
             companion.companion,
             fontSize = 76.sp,
-            modifier = Modifier.offset(y = y.dp).clickable(onClick = onPet)
-                .semantics { contentDescription = "Toca a tu amigo para saludarlo" },
+            modifier = Modifier.offset(x = sway.dp, y = y.dp).graphicsLayer {
+                rotationZ = turn
+                scaleX = pulse
+                scaleY = pulse
+            }.clickable(onClick = onPet)
+                .semantics { contentDescription = "Tap your friend to say hello" },
         )
         Text(
             stringResource(companionNameRes(companion.worldId)) + "  ♥",
