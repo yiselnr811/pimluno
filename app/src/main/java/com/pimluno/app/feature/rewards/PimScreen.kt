@@ -391,6 +391,7 @@ private fun Scene(
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val moving = remember { animationsEnabled(context) }
+    val petAccessibility = stringResource(R.string.pet_tap_accessibility)
     val transition = rememberInfiniteTransition(label = "pet_idle")
     val bob by transition.animateFloat(
         initialValue = 0f,
@@ -431,7 +432,7 @@ private fun Scene(
                 scaleX = pulse
                 scaleY = pulse
             }.clickable(onClick = onPet)
-                .semantics { contentDescription = stringResource(R.string.pet_tap_accessibility) },
+                .semantics { contentDescription = petAccessibility },
         )
         Text(
             stringResource(companionNameRes(companion.worldId)) + "  ♥",
