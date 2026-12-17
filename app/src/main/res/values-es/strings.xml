@@ -91,6 +91,10 @@
     <string name="pim_choose_friend">Elige tu amigo</string>
     <string name="pim_selected">¡Aquí!</string>
     <string name="pim_tap_to_choose">Toca para elegir</string>
+    <string name="pet_greeting_rabbit">¡Hola! ¿Jugamos en el jardín?</string>
+    <string name="pet_greeting_fox">¡Hola! ¡Vamos a descubrir el bosque!</string>
+    <string name="pet_greeting_alien">¡Saludos, explorador! ¡Al espacio!</string>
+    <string name="pet_greeting_octopus">¡Hola! ¡Vamos a nadar y aprender!</string>
     <string name="pet_rabbit">Conejito</string>
     <string name="pet_fox">Zorrito</string>
     <string name="pet_alien">Estrellín</string>
