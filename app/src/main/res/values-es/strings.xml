@@ -86,6 +86,15 @@
     <string name="count_zero">¡Cero significa ninguno!</string>
 
     <string name="pim_hello">¡Hola! ¡Soy Pim!</string>
+    <string name="pim_stars_encouragement">¡Cada estrella celebra algo nuevo que aprendiste!</string>
+    <string name="pim_choose_world">Elige tu mundo</string>
+    <string name="pim_choose_friend">Elige tu amigo</string>
+    <string name="pim_selected">¡Aquí!</string>
+    <string name="pim_tap_to_choose">Toca para elegir</string>
+    <string name="pet_rabbit">Conejito</string>
+    <string name="pet_fox">Zorrito</string>
+    <string name="pet_alien">Estrellín</string>
+    <string name="pet_octopus">Pulpi</string>
     <string name="pim_stars_title">Mis estrellas</string>
     <string name="pim_worlds_title">Mundos</string>
     <string name="pim_outfit">El look de Pim</string>
