@@ -1,5 +1,6 @@
 package com.pimluno.app.feature.parents
 
+import com.pimluno.app.domain.learning.Concepts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,6 +68,7 @@ fun ParentPanelScreen(
     onLanguage: (String) -> Unit,
     onPractice: (String) -> Unit,
     onReset: (ResetScope) -> Unit,
+    concepts: Set<String> = emptySet(),
 ) {
     var pending by remember { mutableStateOf<ResetScope?>(null) }
     var done by remember { mutableStateOf(false) }
@@ -81,6 +83,12 @@ fun ParentPanelScreen(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
         }
+        val colorCount = Concepts.colors.count { it.id in concepts }
+        val shapeCount = Concepts.shapes.count { it.id in concepts }
+        Text(
+            stringResource(R.string.act_colors) + ": $colorCount/${Concepts.colors.size} · " +
+                stringResource(R.string.act_shapes) + ": $shapeCount/${Concepts.shapes.size}",
+        )
         Text(stringResource(R.string.parents_title), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
         Text(
             stringResource(R.string.parents_disclaimer),

@@ -33,6 +33,7 @@ data class LearningItem(
     val words: Map<String, WordCard>,
     val value: Int?,
     val countObject: CountObject?,
+    val languages: Set<String> = setOf("es", "en"),
 ) {
     val paths: List<GuidePath>
         get() = strokes.map { it.path }

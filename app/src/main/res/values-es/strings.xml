@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PIMLUNO</string>
-    <string name="tagline">Play. Discover. Grow.</string>
+    <string name="tagline">Juega. Descubre. Crece.</string>
     <string name="no_mistakes">Los errores son descubrimientos. ¡Inténtalo las veces que quieras!</string>
     <string name="play">Jugar</string>
     <string name="language_button_es">ES ✓ | EN</string>
@@ -18,6 +18,7 @@
     <string name="progress_badge_not_started">Sin empezar</string>
     <string name="activities_title">¿A qué jugamos?</string>
     <string name="back">Atrás</string>
+    <string name="activity_go">¡Vamos!</string>
     <string name="act_strokes">Líneas</string>
     <string name="act_colors">Colores</string>
     <string name="act_numbers">Números</string>
@@ -85,6 +86,19 @@
     <string name="count_zero">¡Cero significa ninguno!</string>
 
     <string name="pim_hello">¡Hola! ¡Soy Pim!</string>
+    <string name="pim_stars_encouragement">¡Cada estrella celebra algo nuevo que aprendiste!</string>
+    <string name="pim_choose_world">Elige tu mundo</string>
+    <string name="pim_choose_friend">Elige tu amigo</string>
+    <string name="pim_selected">¡Aquí!</string>
+    <string name="pim_tap_to_choose">Toca para elegir</string>
+    <string name="pet_greeting_rabbit">¡Hola! ¿Jugamos en el jardín?</string>
+    <string name="pet_greeting_fox">¡Hola! ¡Vamos a descubrir el bosque!</string>
+    <string name="pet_greeting_alien">¡Saludos, explorador! ¡Al espacio!</string>
+    <string name="pet_greeting_octopus">¡Hola! ¡Vamos a nadar y aprender!</string>
+    <string name="pet_rabbit">Conejito</string>
+    <string name="pet_fox">Zorrito</string>
+    <string name="pet_alien">Estrellín</string>
+    <string name="pet_octopus">Pulpi</string>
     <string name="pim_stars_title">Mis estrellas</string>
     <string name="pim_worlds_title">Mundos</string>
     <string name="pim_outfit">El look de Pim</string>
@@ -155,4 +169,26 @@
     <string name="reset_confirm_yes">Sí, reiniciar</string>
     <string name="reset_cancel">Cancelar</string>
     <string name="reset_done">Hecho.</string>
+
+    <string name="adventure_title">¡Explora tu mundo!</string>
+    <string name="adventure_instruction">Toca los descubrimientos para conocerlos y escucharlos.</string>
+    <string name="adventure_found">Descubrimientos: %1$d de %2$d</string>
+    <string name="adventure_lesson_garden">A de abeja. ¡Cuenta tres flores: 1, 2, 3!</string>
+    <string name="adventure_lesson_forest">B de búho. ¡Busca dos hojas: 1, 2!</string>
+    <string name="adventure_lesson_space">E de estrella. ¡Cuenta tres estrellas: 1, 2, 3!</string>
+    <string name="adventure_lesson_ocean">P de pez. ¡Cuenta dos peces: 1, 2!</string>
+    <string name="adventure_garden_flower">Flor</string>
+    <string name="adventure_garden_bee">Abeja</string>
+    <string name="adventure_garden_butterfly">Mariposa</string>
+    <string name="adventure_forest_acorn">Bellota</string>
+    <string name="adventure_forest_leaf">Hoja</string>
+    <string name="adventure_forest_owl">Búho</string>
+    <string name="adventure_space_star">Estrella</string>
+    <string name="adventure_space_planet">Planeta</string>
+    <string name="adventure_space_comet">Cometa</string>
+    <string name="adventure_ocean_shell">Concha</string>
+    <string name="adventure_ocean_fish">Pez</string>
+    <string name="adventure_ocean_turtle">Tortuga</string>
+
+    <string name="pet_tap_accessibility">Toca a tu amigo para saludarlo</string>
 </resources>

@@ -18,6 +18,7 @@
     <string name="progress_badge_not_started">Not started</string>
     <string name="activities_title">What shall we play?</string>
     <string name="back">Back</string>
+    <string name="activity_go">Let’s go!</string>
     <string name="act_strokes">Lines</string>
     <string name="act_colors">Colors</string>
     <string name="act_numbers">Numbers</string>
@@ -85,6 +86,19 @@
     <string name="count_zero">Zero means none at all!</string>
 
     <string name="pim_hello">Hello! I am Pim!</string>
+    <string name="pim_stars_encouragement">Every star celebrates something new you learned!</string>
+    <string name="pim_choose_world">Choose your world</string>
+    <string name="pim_choose_friend">Choose your friend</string>
+    <string name="pim_selected">Selected!</string>
+    <string name="pim_tap_to_choose">Tap to choose</string>
+    <string name="pet_greeting_rabbit">Hello! Shall we play in the garden?</string>
+    <string name="pet_greeting_fox">Hello! Let’s explore the forest!</string>
+    <string name="pet_greeting_alien">Greetings, explorer! To space!</string>
+    <string name="pet_greeting_octopus">Hello! Let’s swim and learn!</string>
+    <string name="pet_rabbit">Bunny</string>
+    <string name="pet_fox">Little Fox</string>
+    <string name="pet_alien">Starry</string>
+    <string name="pet_octopus">Octo</string>
     <string name="pim_stars_title">My stars</string>
     <string name="pim_worlds_title">Worlds</string>
     <string name="pim_outfit">Pim\'s outfit</string>
@@ -155,4 +169,26 @@
     <string name="reset_confirm_yes">Yes, reset</string>
     <string name="reset_cancel">Cancel</string>
     <string name="reset_done">Done.</string>
+
+    <string name="adventure_title">Explore your world!</string>
+    <string name="adventure_instruction">Tap each discovery to meet it and hear its name.</string>
+    <string name="adventure_found">Discoveries: %1$d of %2$d</string>
+    <string name="adventure_lesson_garden">B is for bee. Count three flowers: 1, 2, 3!</string>
+    <string name="adventure_lesson_forest">O is for owl. Find two leaves: 1, 2!</string>
+    <string name="adventure_lesson_space">S is for star. Count three stars: 1, 2, 3!</string>
+    <string name="adventure_lesson_ocean">F is for fish. Count two fish: 1, 2!</string>
+    <string name="adventure_garden_flower">Flower</string>
+    <string name="adventure_garden_bee">Bee</string>
+    <string name="adventure_garden_butterfly">Butterfly</string>
+    <string name="adventure_forest_acorn">Acorn</string>
+    <string name="adventure_forest_leaf">Leaf</string>
+    <string name="adventure_forest_owl">Owl</string>
+    <string name="adventure_space_star">Star</string>
+    <string name="adventure_space_planet">Planet</string>
+    <string name="adventure_space_comet">Comet</string>
+    <string name="adventure_ocean_shell">Shell</string>
+    <string name="adventure_ocean_fish">Fish</string>
+    <string name="adventure_ocean_turtle">Turtle</string>
+
+    <string name="pet_tap_accessibility">Tap your friend to say hello</string>
 </resources>

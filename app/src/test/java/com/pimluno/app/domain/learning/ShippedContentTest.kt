@@ -49,9 +49,18 @@ class ShippedContentTest {
             assertTrue("${item.key} es", item.speech.es.isNotBlank())
             assertTrue("${item.key} en", item.speech.en.isNotBlank())
             if (item.kind == ItemKind.LETTER) {
-                assertNotNull("${item.key} words es", item.words["es"])
-                assertNotNull("${item.key} words en", item.words["en"])
+                item.languages.forEach { assertNotNull("${item.key} words $it", item.words[it]) }
             }
+        }
+    }
+
+    @Test fun alphabets_areCompleteAndSeparatedByLanguage() {
+        val lib = ShippedContent.library()
+        for ((lang, alphabet) in listOf("es" to "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", "en" to "ABCDEFGHIJKLMNOPQRSTUVWXYZ")) {
+            val l = lib.forLanguage(lang)
+            assertEquals(alphabet, l.byKind(ItemKind.LETTER, GlyphForm.UPPER).joinToString("") { it.glyph })
+            assertEquals(alphabet.lowercase(), l.byKind(ItemKind.LETTER, GlyphForm.LOWER).joinToString("") { it.glyph })
+            assertEquals(10, l.byKind(ItemKind.NUMBER).size)
         }
     }
 
@@ -60,7 +69,8 @@ class ShippedContentTest {
         val a = lib.find("letter_a_upper")!!
         assertEquals("letter_b_upper", lib.next(a)!!.key)
         val u = lib.find("letter_u_upper")!!
-        assertEquals(null, lib.next(u)) // no salta a minusculas
+        assertEquals("letter_v_upper", lib.next(u)!!.key)
+        assertEquals(null, lib.next(lib.find("letter_z_upper")!!)) // no salta a minusculas
         assertEquals("num_1", lib.next(lib.number(0)!!)!!.key)
     }
 }

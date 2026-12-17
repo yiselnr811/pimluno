@@ -84,11 +84,18 @@ object ContentParser {
     private fun parseItem(pack: String, kind: ItemKind, id: String, o: JSONObject): List<LearningItem> {
         val speech = localized(o.getJSONObject("speech"), "speech de '$id'")
         val words = parseWords(o.optJSONObject("words"), id)
+        val declared = o.optJSONArray("languages")
+        val languages = if (declared == null) {
+            setOf("es", "en")
+        } else {
+            (0 until declared.length()).map { declared.getString(it) }.toSet()
+        }
+        if (languages.isEmpty() || !setOf("es", "en").containsAll(languages)) fail("'$id': languages invalido")
 
         var value: Int? = null
         var countObject: CountObject? = null
         if (kind == ItemKind.LETTER) {
-            if (words["es"] == null || words["en"] == null) fail("'$id': las letras necesitan words en es y en")
+            if (languages.any { words[it] == null }) fail("'$id': faltan words para sus idiomas")
         } else {
             val v = o.getInt("value")
             if (v < 0 || v > 99) fail("'$id': value fuera de rango")
@@ -118,7 +125,7 @@ object ContentParser {
             }
             val key = if (kind == ItemKind.LETTER) "letter_${id}_$name" else "num_$id"
             val strokes = parseStrokes(key, f.getJSONArray("strokes"))
-            items += LearningItem(key, pack, kind, form, glyph, strokes, speech, words, value, countObject)
+            items += LearningItem(key, pack, kind, form, glyph, strokes, speech, words, value, countObject, languages)
         }
         if (items.isEmpty()) fail("'$id': sin formas")
         return items

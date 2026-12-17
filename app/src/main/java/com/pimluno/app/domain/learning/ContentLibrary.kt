@@ -9,10 +9,15 @@ class ContentLibrary(all: List<LearningItem>) {
                 if (it.kind == ItemKind.NUMBER) {
                     it.value ?: Int.MAX_VALUE
                 } else {
-                    it.glyph.lowercase().firstOrNull()?.code ?: Int.MAX_VALUE
+                    // La ñ va entre la n y la o.
+                    val c = it.glyph.lowercase().first()
+                    if (c == 'ñ') 'n'.code * 2 + 1 else c.code * 2
                 }
             }
     )
+
+    /** Solo los elementos que pertenecen al idioma indicado ("es" o "en"). */
+    fun forLanguage(lang: String): ContentLibrary = ContentLibrary(items.filter { lang in it.languages })
 
     fun byKind(kind: ItemKind, form: GlyphForm? = null): List<LearningItem> =
         items.filter { it.kind == kind && (form == null || it.form == form) }

@@ -136,7 +136,8 @@ fun TraceScreen(
 
         Box(
             Modifier
-                .fillMaxWidth()
+                // Cuadrado que cabe en el alto libre: los botones no se salen de la pantalla.
+                .weight(1f, fill = false)
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(28.dp))
                 .background(Color.White)

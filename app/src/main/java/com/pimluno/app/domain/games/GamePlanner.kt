@@ -13,7 +13,11 @@ import kotlin.random.Random
  * aparece (variedad); nunca influye en las recompensas. No se repite la misma respuesta dos
  * veces seguidas. Un viaje siempre tiene longitud fija y nunca termina en "perdiste".
  */
-class GamePlanner(private val lib: ContentLibrary, private val random: Random) {
+class GamePlanner(
+    private val lib: ContentLibrary,
+    private val random: Random,
+    private val language: String = "es",
+) {
 
     fun caterpillar(length: Int = 6): List<GameRound> = plan(
         length,
