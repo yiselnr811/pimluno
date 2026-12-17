@@ -1,25 +1,24 @@
 package com.pimluno.app.feature.rewards
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.offset
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import com.pimluno.app.domain.rewards.Ambience
-import com.pimluno.app.domain.rewards.Ambiences
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -27,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -43,21 +43,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pimluno.app.R
 import com.pimluno.app.core.audio.SoundPlayer
 import com.pimluno.app.core.audio.SpeechPlayer
 import com.pimluno.app.core.audio.currentLanguage
+import com.pimluno.app.domain.rewards.Ambience
+import com.pimluno.app.domain.rewards.Ambiences
 import com.pimluno.app.domain.rewards.RewardState
 import com.pimluno.app.domain.rewards.Worlds
 import com.pimluno.app.domain.sound.ToneSynth
 
 private val Sun = Color(0xFFFFC23C)
 private val EmptyStar = Color(0xFFCCC4E0)
+private val CardInk = Color(0xFF2B2250)
 
-/** Pim, la coleccion de estrellas, los mundos y los ajustes de sonido. Sin rankings ni comparaciones. */
 @Composable
 fun PimScreen(
     state: RewardState,
@@ -77,99 +82,197 @@ fun PimScreen(
     var bounce by remember { mutableIntStateOf(0) }
     LaunchedEffect(bounce) {
         if (bounce > 0) {
-            lift.animateTo(1f, tween(220))
-            lift.animateTo(0f, tween(260))
+            lift.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 420f))
+            lift.animateTo(0f, spring(dampingRatio = 0.5f, stiffness = 320f))
         }
     }
 
     Column(
-        Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(Modifier.fillMaxWidth()) { TextButton(onClick = onBack) { Text(stringResource(R.string.back)) } }
+        Row(Modifier.fillMaxWidth()) {
+            TextButton(onClick = onBack) { Text("←  " + stringResource(R.string.back)) }
+        }
 
-        Mascot(
-            stage = state.mascotStage,
-            accessory = state.accessory,
-            lift = lift.value,
-            modifier = Modifier.size(220.dp).clickable {
-                bounce++
-                sound.play(ToneSynth.TAP)
-                speech.speak(hello, lang)
-            },
-        )
-
-        Scene(ambience, companion)
-
-        Text(
-            "★ ${state.stars}",
-            color = Sun,
-            fontSize = 40.sp,
-            fontWeight = FontWeight.ExtraBold,
-        )
-        Spacer(Modifier.height(8.dp))
-
-        // ---- Ambientes y mascotas: se abren junto con su mundo ----
-        WorldChoices(state.stars, ambience.worldId, { it.scene }, onAmbience)
-        WorldChoices(state.stars, companion.worldId, { it.companion }, onCompanion)
-
-        // ---- Look de Pim ----
-        val accessories = Worlds.accessories(state.stars)
-        if (accessories.isNotEmpty()) {
-            Text(stringResource(R.string.pim_outfit), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(30.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.94f)),
+        ) {
+            Column(
+                Modifier.fillMaxWidth().padding(14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                for (id in listOf("") + accessories) {
-                    val label: @Composable () -> Unit = { Text(stringResource(accessoryNameRes(id)), maxLines = 1) }
-                    if (state.accessory == id) {
-                        Button(onClick = { onAccessory(id) }, modifier = Modifier.weight(1f)) { label() }
-                    } else {
-                        OutlinedButton(onClick = { onAccessory(id) }, modifier = Modifier.weight(1f)) { label() }
+                Text(stringResource(R.string.pim_hello), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Scene(
+                    ambience = ambience,
+                    companion = companion,
+                    lift = lift.value,
+                    onPet = {
+                        bounce++
+                        sound.play(ToneSynth.TAP)
+                        speech.speak(stringResource(companionNameRes(companion.worldId)), lang)
+                    },
+                )
+                Text("★ ${state.stars}", color = Sun, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold)
+                Text(stringResource(R.string.pim_stars_encouragement), color = CardInk, textAlign = TextAlign.Center)
+            }
+        }
+
+        Spacer(Modifier.height(18.dp))
+        WorldChoices(
+            title = stringResource(R.string.pim_choose_world),
+            stars = state.stars,
+            selected = ambience.worldId,
+            showPet = false,
+            onPick = onAmbience,
+        )
+        Spacer(Modifier.height(14.dp))
+        WorldChoices(
+            title = stringResource(R.string.pim_choose_friend),
+            stars = state.stars,
+            selected = companion.worldId,
+            showPet = true,
+            onPick = onCompanion,
+        )
+
+        val accessories = Worlds.accessories(state.stars)
+        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.pim_outfit), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            for (id in listOf("") + accessories) {
+                val label = stringResource(accessoryNameRes(id))
+                if (state.accessory == id) {
+                    Button(onClick = { onAccessory(id) }, modifier = Modifier.weight(1f)) {
+                        Text(label, maxLines = 1)
+                    }
+                } else {
+                    OutlinedButton(onClick = { onAccessory(id) }, modifier = Modifier.weight(1f)) {
+                        Text(label, maxLines = 1)
                     }
                 }
             }
         }
 
-        // ---- Coleccion de estrellas ----
+        Spacer(Modifier.height(12.dp))
         Text(stringResource(R.string.pim_stars_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         StarGrid(state.stars)
-        Spacer(Modifier.height(12.dp))
 
-        // ---- Mundos ----
+        Spacer(Modifier.height(14.dp))
         Text(stringResource(R.string.pim_worlds_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         val next = Worlds.next(state.stars)
         for (world in Worlds.all) {
             val open = state.stars >= world.starsRequired
-            Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = RoundedCornerShape(20.dp)) {
-                Column(Modifier.padding(16.dp)) {
-                    Text(stringResource(world.nameRes()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    if (open) {
-                        Text("✓ " + stringResource(R.string.world_open))
-                    } else {
-                        Text(stringResource(R.string.world_stars_needed, world.starsRequired - state.stars))
-                        if (world.id == next?.id) {
-                            Spacer(Modifier.height(6.dp))
-                            LinearProgressIndicator(
-                                progress = { (state.stars / world.starsRequired.toFloat()).coerceIn(0f, 1f) },
-                                modifier = Modifier.fillMaxWidth(),
+            Card(
+                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (open) Color.White else Color(0xFFF0EDF5),
+                ),
+            ) {
+                Column(Modifier.padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            Ambiences.all.first { it.worldId == world.id }.scene,
+                            fontSize = 28.sp,
+                        )
+                        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+                            Text(stringResource(world.nameRes()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(
+                                if (open) stringResource(R.string.world_open)
+                                else stringResource(R.string.world_stars_needed, world.starsRequired - state.stars),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                        Text(if (open) "✓" else "🔒", fontSize = 22.sp)
+                    }
+                    if (!open && world.id == next?.id) {
+                        Spacer(Modifier.height(8.dp))
+                        LinearProgressIndicator(
+                            progress = { (state.stars / world.starsRequired.toFloat()).coerceIn(0f, 1f) },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.pim_sound), style = MaterialTheme.typography.titleMedium)
+            Switch(checked = state.soundOn, onCheckedChange = onSound)
+        }
+    }
+}
+
+@Composable
+private fun WorldChoices(
+    title: String,
+    stars: Int,
+    selected: String,
+    showPet: Boolean,
+    onPick: (String) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(8.dp))
+        for (row in Ambiences.all.chunked(2)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for (option in row) {
+                    val open = Worlds.isUnlocked(option.worldId, stars)
+                    val chosen = option.worldId == selected
+                    val name = stringResource(Worlds.all.first { it.id == option.worldId }.nameRes())
+                    val symbol = if (showPet) option.companion else option.scene
+                    val itemName = if (showPet) stringResource(companionNameRes(option.worldId)) else name
+                    Card(
+                        onClick = { if (open) onPick(option.worldId) },
+                        enabled = open,
+                        modifier = Modifier.weight(1f).height(112.dp)
+                            .semantics { contentDescription = "$name, $itemName" },
+                        shape = RoundedCornerShape(22.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = when {
+                                chosen -> Color(0xFFDDF7E9)
+                                open -> Color.White
+                                else -> Color(0xFFECEAF0)
+                            },
+                        ),
+                    ) {
+                        Column(
+                            Modifier.fillMaxSize().padding(8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                        ) {
+                            Text(if (open) symbol else "🔒", fontSize = 34.sp)
+                            Text(
+                                if (showPet) itemName else name,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = CardInk,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                            )
+                            Text(
+                                when {
+                                    !open -> stringResource(R.string.world_stars_needed, (Worlds.all.first { it.id == option.worldId }.starsRequired - stars).coerceAtLeast(0))
+                                    chosen -> stringResource(R.string.pim_selected)
+                                    else -> stringResource(R.string.pim_tap_to_choose)
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = CardInk.copy(alpha = 0.75f),
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
                             )
                         }
                     }
                 }
             }
-        }
-
-        // ---- Sonido ----
-        Spacer(Modifier.height(12.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.pim_sound), style = MaterialTheme.typography.titleMedium)
-            Switch(checked = state.soundOn, onCheckedChange = onSound)
+            Spacer(Modifier.height(8.dp))
         }
     }
 }
@@ -188,54 +291,52 @@ private fun StarGrid(stars: Int) {
 }
 
 @Composable
-private fun WorldChoices(stars: Int, selected: String, icon: (Ambience) -> String, onPick: (String) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+private fun Scene(
+    ambience: Ambience,
+    companion: Ambience,
+    lift: Float,
+    onPet: () -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val moving = remember { animationsEnabled(context) }
+    val transition = rememberInfiniteTransition(label = "pet_idle")
+    val bob by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "pet_bob",
+    )
+    val y = if (moving) (bob * -5f + lift * -12f) else 0f
+    val sky = Color(ambience.sky)
+    Box(
+        Modifier.fillMaxWidth().height(170.dp)
+            .background(sky, RoundedCornerShape(26.dp)),
+        contentAlignment = Alignment.Center,
     ) {
-        for (option in Ambiences.all) {
-            val open = Worlds.isUnlocked(option.worldId, stars)
-            val label = if (open) icon(option) else "🔒"
-            val name = stringResource(Worlds.all.first { it.id == option.worldId }.nameRes())
-            val described = Modifier.weight(1f).semantics { contentDescription = "$name $label" }
-            if (option.worldId == selected) {
-                Button(onClick = { onPick(option.worldId) }, modifier = described) { Text(label, fontSize = 24.sp) }
-            } else {
-                OutlinedButton(
-                    onClick = { onPick(option.worldId) },
-                    enabled = open,
-                    modifier = described,
-                ) { Text(label, fontSize = 24.sp) }
-            }
-        }
+        Text(ambience.scene, fontSize = 48.sp, modifier = Modifier.align(Alignment.TopStart).padding(12.dp))
+        Text("☀️", fontSize = 28.sp, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp))
+        Text(
+            companion.companion,
+            fontSize = 76.sp,
+            modifier = Modifier.offset(y = y.dp).clickable(onClick = onPet)
+                .semantics { contentDescription = "Toca a tu amigo para saludarlo" },
+        )
+        Text(
+            stringResource(companionNameRes(companion.worldId)) + "  ♥",
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = CardInk,
+        )
     }
 }
 
-/** Escenario dibujado del mundo; la mascota flota si las animaciones estan activadas. */
-@Composable
-private fun Scene(ambience: Ambience, companion: Ambience) {
-    val context = LocalContext.current
-    val moving = remember { animationsEnabled(context) }
-    val float = remember { Animatable(0f) }
-    LaunchedEffect(moving) {
-        while (moving) {
-            float.animateTo(-10f, tween(1200))
-            float.animateTo(0f, tween(1200))
-        }
-    }
-    Box(Modifier.fillMaxWidth().height(140.dp), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxSize()) {
-            val ground = when (ambience.worldId) {
-                "space" -> Color(0xFF9C91D9)
-                "ocean" -> Color(0xFF4FB3E8)
-                "forest" -> Color(0xFF5E9E6E)
-                else -> Color(0xFF9CCC65)
-            }
-            for (i in 0..4) {
-                drawCircle(ground, size.width * 0.18f, Offset(size.width * i / 4f, size.height + size.width * 0.08f))
-            }
-        }
-        Text(ambience.scene, fontSize = 40.sp, modifier = Modifier.align(Alignment.TopStart))
-        Text(companion.companion, fontSize = 64.sp, modifier = Modifier.offset(y = float.value.dp))
-    }
+private fun companionNameRes(worldId: String): Int = when (worldId) {
+    "garden" -> R.string.pet_rabbit
+    "forest" -> R.string.pet_fox
+    "space" -> R.string.pet_alien
+    else -> R.string.pet_octopus
 }
