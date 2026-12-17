@@ -99,7 +99,7 @@ fun ActivitiesScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                             maxLines = 2,
                         )
                         Text(
-                            "¡Vamos!",
+                            stringResource(R.string.activity_go),
                             style = MaterialTheme.typography.labelMedium,
                             color = Color.White.copy(alpha = 0.88f),
                         )
