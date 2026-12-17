@@ -431,7 +431,7 @@ private fun Scene(
                 scaleX = pulse
                 scaleY = pulse
             }.clickable(onClick = onPet)
-                .semantics { contentDescription = "Tap your friend to say hello" },
+                .semantics { contentDescription = stringResource(R.string.pet_tap_accessibility) },
         )
         Text(
             stringResource(companionNameRes(companion.worldId)) + "  ♥",
