@@ -190,4 +190,5 @@
     <string name="adventure_ocean_fish">Fish</string>
     <string name="adventure_ocean_turtle">Turtle</string>
 
+    <string name="pet_tap_accessibility">Tap your friend to say hello</string>
 </resources>
