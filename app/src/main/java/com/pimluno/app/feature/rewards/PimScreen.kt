@@ -37,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -77,8 +78,8 @@ fun PimScreen(
     onCompanion: (String) -> Unit,
 ) {
     val lang = currentLanguage()
-    val hello = stringResource(R.string.pim_hello)
-    val petGreeting = stringResource(companionNameRes(companion.worldId))
+    val petGreeting = stringResource(petGreetingRes(companion.worldId))
+    var petMessage by remember(companion.worldId) { mutableStateOf(petGreeting) }
     val lift = remember { Animatable(0f) }
     var bounce by remember { mutableIntStateOf(0) }
     LaunchedEffect(bounce) {
@@ -107,6 +108,7 @@ fun PimScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(stringResource(R.string.pim_hello), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(petMessage, modifier = Modifier.padding(top = 4.dp, bottom = 6.dp), style = MaterialTheme.typography.bodyLarge, color = CardInk, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
                 Scene(
                     ambience = ambience,
                     companion = companion,
@@ -114,6 +116,7 @@ fun PimScreen(
                     onPet = {
                         bounce++
                         sound.play(ToneSynth.TAP)
+                        petMessage = petGreeting
                         speech.speak(petGreeting, lang)
                     },
                 )
@@ -340,4 +343,11 @@ private fun companionNameRes(worldId: String): Int = when (worldId) {
     "forest" -> R.string.pet_fox
     "space" -> R.string.pet_alien
     else -> R.string.pet_octopus
+}
+
+private fun petGreetingRes(worldId: String): Int = when (worldId) {
+    "garden" -> R.string.pet_greeting_rabbit
+    "forest" -> R.string.pet_greeting_fox
+    "space" -> R.string.pet_greeting_alien
+    else -> R.string.pet_greeting_octopus
 }
