@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -193,9 +195,10 @@ fun PimScreen(
             ) {
                 Column(Modifier.padding(14.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            Ambiences.all.first { it.worldId == world.id }.scene,
-                            fontSize = 28.sp,
+                        Image(
+                            painter = painterResource(worldEmblemDrawableRes(world.id)),
+                            contentDescription = null,
+                            modifier = Modifier.size(42.dp),
                         )
                         Column(Modifier.weight(1f).padding(start = 10.dp)) {
                             Text(stringResource(world.nameRes()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -245,24 +248,24 @@ private fun WorldAdventure(
     )
     val items = when (worldId) {
         "garden" -> listOf(
-            Triple("garden_flower", "🌼", R.string.adventure_garden_flower),
-            Triple("garden_bee", "🐝", R.string.adventure_garden_bee),
-            Triple("garden_butterfly", "🦋", R.string.adventure_garden_butterfly),
+            Triple("garden_flower", R.drawable.obj_flower, R.string.adventure_garden_flower),
+            Triple("garden_bee", R.drawable.obj_bee, R.string.adventure_garden_bee),
+            Triple("garden_butterfly", R.drawable.obj_butterfly, R.string.adventure_garden_butterfly),
         )
         "forest" -> listOf(
-            Triple("forest_acorn", "🌰", R.string.adventure_forest_acorn),
-            Triple("forest_leaf", "🍃", R.string.adventure_forest_leaf),
-            Triple("forest_owl", "🦉", R.string.adventure_forest_owl),
+            Triple("forest_acorn", R.drawable.obj_acorn, R.string.adventure_forest_acorn),
+            Triple("forest_leaf", R.drawable.obj_leaf, R.string.adventure_forest_leaf),
+            Triple("forest_owl", R.drawable.obj_owl, R.string.adventure_forest_owl),
         )
         "space" -> listOf(
-            Triple("space_star", "⭐", R.string.adventure_space_star),
-            Triple("space_planet", "🪐", R.string.adventure_space_planet),
-            Triple("space_comet", "☄️", R.string.adventure_space_comet),
+            Triple("space_star", R.drawable.obj_star, R.string.adventure_space_star),
+            Triple("space_planet", R.drawable.obj_planet, R.string.adventure_space_planet),
+            Triple("space_comet", R.drawable.obj_comet, R.string.adventure_space_comet),
         )
         else -> listOf(
-            Triple("ocean_shell", "🐚", R.string.adventure_ocean_shell),
-            Triple("ocean_fish", "🐠", R.string.adventure_ocean_fish),
-            Triple("ocean_turtle", "🐢", R.string.adventure_ocean_turtle),
+            Triple("ocean_shell", R.drawable.obj_shell, R.string.adventure_ocean_shell),
+            Triple("ocean_fish", R.drawable.obj_fish, R.string.adventure_ocean_fish),
+            Triple("ocean_turtle", R.drawable.obj_turtle, R.string.adventure_ocean_turtle),
         )
     }
     Column(
@@ -273,7 +276,7 @@ private fun WorldAdventure(
         Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, color = CardInk)
         Text(instruction, style = MaterialTheme.typography.bodySmall, color = CardInk, textAlign = TextAlign.Center)
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for ((id, emoji, labelRes) in items) {
+            for ((id, illustrationRes, labelRes) in items) {
                 val label = stringResource(labelRes)
                 val found = id in discoveries
                 Card(
@@ -290,7 +293,11 @@ private fun WorldAdventure(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        Text(emoji, fontSize = 28.sp)
+                        Image(
+                            painter = painterResource(illustrationRes),
+                            contentDescription = label,
+                            modifier = Modifier.size(42.dp),
+                        )
                         Text(label, style = MaterialTheme.typography.labelSmall, color = CardInk, textAlign = TextAlign.Center, maxLines = 1)
                         Text(if (found) "✓" else "＋", color = if (found) Color(0xFF27845C) else CardInk, fontWeight = FontWeight.Bold)
                     }
@@ -319,7 +326,7 @@ private fun WorldChoices(
                     val open = Worlds.isUnlocked(option.worldId, stars)
                     val chosen = option.worldId == selected
                     val name = stringResource(Worlds.all.first { it.id == option.worldId }.nameRes())
-                    val symbol = if (showPet) option.companion else option.scene
+                    val illustrationRes = if (showPet) companionDrawableRes(option.worldId) else worldEmblemDrawableRes(option.worldId)
                     val itemName = if (showPet) stringResource(companionNameRes(option.worldId)) else name
                     Card(
                         onClick = { if (open) onPick(option.worldId) },
@@ -340,7 +347,15 @@ private fun WorldChoices(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
                         ) {
-                            Text(if (open) symbol else "🔒", fontSize = 34.sp)
+                            if (open) {
+                                Image(
+                                    painter = painterResource(illustrationRes),
+                                    contentDescription = itemName,
+                                    modifier = Modifier.size(48.dp),
+                                )
+                            } else {
+                                Text("🔒", fontSize = 30.sp)
+                            }
                             Text(
                                 if (showPet) itemName else name,
                                 style = MaterialTheme.typography.labelLarge,
@@ -418,16 +433,21 @@ private fun Scene(
             .background(sky, RoundedCornerShape(26.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(ambience.scene, fontSize = 48.sp, modifier = Modifier.align(Alignment.TopStart).padding(12.dp))
-        Text(
-            when (ambience.worldId) { "garden" -> "🦋"; "forest" -> "🍃"; "space" -> "🪐"; else -> "🐚" },
-            fontSize = 28.sp, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+        Image(
+            painter = painterResource(worldEmblemDrawableRes(ambience.worldId)),
+            contentDescription = null,
+            modifier = Modifier.align(Alignment.TopStart).padding(12.dp).size(54.dp),
+        )
+        Image(
+            painter = painterResource(worldAccentDrawableRes(ambience.worldId)),
+            contentDescription = null,
+            modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).size(38.dp),
         )
         Box(Modifier.fillMaxWidth().height(42.dp).align(Alignment.BottomCenter).background(ground.copy(alpha = 0.72f)))
-        Text(
-            companion.companion,
-            fontSize = 76.sp,
-            modifier = Modifier.offset(x = sway.dp, y = y.dp).graphicsLayer {
+        Image(
+            painter = painterResource(companionDrawableRes(companion.worldId)),
+            contentDescription = petAccessibility,
+            modifier = Modifier.size(94.dp).offset(x = sway.dp, y = y.dp).graphicsLayer {
                 rotationZ = turn
                 scaleX = pulse
                 scaleY = pulse
@@ -456,4 +476,25 @@ private fun petGreetingRes(worldId: String): Int = when (worldId) {
     "forest" -> R.string.pet_greeting_fox
     "space" -> R.string.pet_greeting_alien
     else -> R.string.pet_greeting_octopus
+}
+
+private fun companionDrawableRes(worldId: String): Int = when (worldId) {
+    "garden" -> R.drawable.pet_rabbit
+    "forest" -> R.drawable.pet_fox
+    "space" -> R.drawable.pet_alien
+    else -> R.drawable.pet_octopus
+}
+
+private fun worldEmblemDrawableRes(worldId: String): Int = when (worldId) {
+    "garden" -> R.drawable.obj_flower
+    "forest" -> R.drawable.obj_leaf
+    "space" -> R.drawable.obj_planet
+    else -> R.drawable.obj_shell
+}
+
+private fun worldAccentDrawableRes(worldId: String): Int = when (worldId) {
+    "garden" -> R.drawable.obj_butterfly
+    "forest" -> R.drawable.obj_owl
+    "space" -> R.drawable.obj_comet
+    else -> R.drawable.obj_fish
 }
