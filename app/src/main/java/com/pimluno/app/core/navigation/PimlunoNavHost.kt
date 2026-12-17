@@ -107,6 +107,7 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
 
     val savedAmbience by repo.ambience.collectAsState(initial = null)
     val savedCompanion by repo.companion.collectAsState(initial = null)
+    val worldDiscoveries by repo.discoveries.collectAsState(initial = emptySet<String>())
     val sky = Color(Ambiences.effective(savedAmbience, rewards.stars).sky)
 
     // El ambiente elegido tine el fondo de todas las pantallas.
@@ -292,6 +293,8 @@ fun PimlunoNavHost(onToggleLanguage: () -> Unit) {
                 onSound = { on -> scope.launch { repo.setSound(on) } },
                 ambience = Ambiences.effective(savedAmbience, rewards.stars),
                 companion = Ambiences.effective(savedCompanion, rewards.stars),
+                discoveries = worldDiscoveries,
+                onDiscover = { id -> scope.launch { repo.discoverWorldObject(id) } },
                 onAmbience = { id -> scope.launch { repo.setAmbience(id) } },
                 onCompanion = { id -> scope.launch { repo.setCompanion(id) } },
             )
