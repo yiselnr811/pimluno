@@ -190,4 +190,5 @@
     <string name="adventure_ocean_fish">Pez</string>
     <string name="adventure_ocean_turtle">Tortuga</string>
 
+    <string name="pet_tap_accessibility">Toca a tu amigo para saludarlo</string>
 </resources>
