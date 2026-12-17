@@ -401,10 +401,10 @@ private fun Scene(
         ),
         label = "pet_bob",
     )
-    val y = if (moving && ambience.worldId == "garden") bob * -8f + lift * -14f else lift * -12f
-    val sway = if (moving && ambience.worldId == "forest") (bob - 0.5f) * 10f else 0f
-    val turn = if (moving && ambience.worldId == "space") (bob - 0.5f) * 18f else 0f
-    val pulse = if (moving && ambience.worldId == "ocean") 1f + bob * 0.055f else 1f
+    val y = if (moving && companion.worldId == "garden") bob * -8f + lift * -14f else lift * -12f
+    val sway = if (moving && companion.worldId == "forest") (bob - 0.5f) * 10f else 0f
+    val turn = if (moving && companion.worldId == "space") (bob - 0.5f) * 18f else 0f
+    val pulse = if (moving && companion.worldId == "ocean") 1f + bob * 0.055f else 1f
     val sky = Color(ambience.sky)
     val ground = when (ambience.worldId) {
         "garden" -> Color(0xFFDDF2C9)
