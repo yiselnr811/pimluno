@@ -169,4 +169,25 @@
     <string name="reset_confirm_yes">Yes, reset</string>
     <string name="reset_cancel">Cancel</string>
     <string name="reset_done">Done.</string>
+
+    <string name="adventure_title">Explore your world!</string>
+    <string name="adventure_instruction">Tap each discovery to meet it and hear its name.</string>
+    <string name="adventure_found">Discoveries: %1$d of %2$d</string>
+    <string name="adventure_lesson_garden">B is for bee. Count three flowers: 1, 2, 3!</string>
+    <string name="adventure_lesson_forest">O is for owl. Find two leaves: 1, 2!</string>
+    <string name="adventure_lesson_space">S is for star. Count three stars: 1, 2, 3!</string>
+    <string name="adventure_lesson_ocean">F is for fish. Count two fish: 1, 2!</string>
+    <string name="adventure_garden_flower">Flower</string>
+    <string name="adventure_garden_bee">Bee</string>
+    <string name="adventure_garden_butterfly">Butterfly</string>
+    <string name="adventure_forest_acorn">Acorn</string>
+    <string name="adventure_forest_leaf">Leaf</string>
+    <string name="adventure_forest_owl">Owl</string>
+    <string name="adventure_space_star">Star</string>
+    <string name="adventure_space_planet">Planet</string>
+    <string name="adventure_space_comet">Comet</string>
+    <string name="adventure_ocean_shell">Shell</string>
+    <string name="adventure_ocean_fish">Fish</string>
+    <string name="adventure_ocean_turtle">Turtle</string>
+
 </resources>
