@@ -108,8 +108,20 @@ class PreferencesRepository(private val context: Context) {
     }
 
     private val conceptsKey = stringPreferencesKey("learned_concepts")
+    private val discoveriesKey = stringPreferencesKey("world_discoveries")
 
     val concepts = context.dataStore.data.map { it[conceptsKey].orEmpty().split(',').filter(String::isNotEmpty).toSet() }
+
+    /** Descubrimientos de aventuras guardados solo en el dispositivo. */
+    val discoveries = context.dataStore.data.map { it[discoveriesKey].orEmpty().split(',').filter(String::isNotEmpty).toSet() }
+
+    suspend fun discoverWorldObject(id: String) {
+        if (id.isBlank() || id.contains(',')) return
+        context.dataStore.edit { prefs ->
+            val known = prefs[discoveriesKey].orEmpty().split(',').filter(String::isNotEmpty).toSet()
+            if (id !in known) prefs[discoveriesKey] = (known + id).sorted().joinToString(",")
+        }
+    }
 
     suspend fun learnConcept(id: String): RewardOutcome {
         var outcome = RewardOutcome(0, emptyList(), RewardState())
@@ -150,6 +162,7 @@ class PreferencesRepository(private val context: Context) {
         context.dataStore.edit { prefs ->
             if (DataArea.LEARNING in scope.clears) prefs.remove(strokeKey)
             if (DataArea.LEARNING in scope.clears) prefs.remove(conceptsKey)
+            if (DataArea.LEARNING in scope.clears) prefs.remove(discoveriesKey)
             if (DataArea.USAGE in scope.clears) prefs.remove(usageKey)
             if (DataArea.REWARDS in scope.clears) {
                 // se conserva solo la preferencia de sonido de la familia
