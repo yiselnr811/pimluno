@@ -78,6 +78,7 @@ fun PimScreen(
 ) {
     val lang = currentLanguage()
     val hello = stringResource(R.string.pim_hello)
+    val petGreeting = stringResource(companionNameRes(companion.worldId))
     val lift = remember { Animatable(0f) }
     var bounce by remember { mutableIntStateOf(0) }
     LaunchedEffect(bounce) {
@@ -113,7 +114,7 @@ fun PimScreen(
                     onPet = {
                         bounce++
                         sound.play(ToneSynth.TAP)
-                        speech.speak(stringResource(companionNameRes(companion.worldId)), lang)
+                        speech.speak(petGreeting, lang)
                     },
                 )
                 Text("★ ${state.stars}", color = Sun, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold)
