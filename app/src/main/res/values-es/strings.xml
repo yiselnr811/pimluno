@@ -169,4 +169,25 @@
     <string name="reset_confirm_yes">Sí, reiniciar</string>
     <string name="reset_cancel">Cancelar</string>
     <string name="reset_done">Hecho.</string>
+
+    <string name="adventure_title">¡Explora tu mundo!</string>
+    <string name="adventure_instruction">Toca los descubrimientos para conocerlos y escucharlos.</string>
+    <string name="adventure_found">Descubrimientos: %1$d de %2$d</string>
+    <string name="adventure_lesson_garden">A de abeja. ¡Cuenta tres flores: 1, 2, 3!</string>
+    <string name="adventure_lesson_forest">B de búho. ¡Busca dos hojas: 1, 2!</string>
+    <string name="adventure_lesson_space">E de estrella. ¡Cuenta tres estrellas: 1, 2, 3!</string>
+    <string name="adventure_lesson_ocean">P de pez. ¡Cuenta dos peces: 1, 2!</string>
+    <string name="adventure_garden_flower">Flor</string>
+    <string name="adventure_garden_bee">Abeja</string>
+    <string name="adventure_garden_butterfly">Mariposa</string>
+    <string name="adventure_forest_acorn">Bellota</string>
+    <string name="adventure_forest_leaf">Hoja</string>
+    <string name="adventure_forest_owl">Búho</string>
+    <string name="adventure_space_star">Estrella</string>
+    <string name="adventure_space_planet">Planeta</string>
+    <string name="adventure_space_comet">Cometa</string>
+    <string name="adventure_ocean_shell">Concha</string>
+    <string name="adventure_ocean_fish">Pez</string>
+    <string name="adventure_ocean_turtle">Tortuga</string>
+
 </resources>
