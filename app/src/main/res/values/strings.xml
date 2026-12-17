@@ -18,6 +18,7 @@
     <string name="progress_badge_not_started">Not started</string>
     <string name="activities_title">What shall we play?</string>
     <string name="back">Back</string>
+    <string name="activity_go">Let’s go!</string>
     <string name="act_strokes">Lines</string>
     <string name="act_colors">Colors</string>
     <string name="act_numbers">Numbers</string>
